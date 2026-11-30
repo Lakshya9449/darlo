@@ -1,640 +1,2644 @@
-t <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#070403" />
-  <title>Surprise for my Darlo ✨</title>
+  <meta name="theme-color" content="#f59e0b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="KFM Star Card" />
+
+  <!-- Security Headers (CSP, Referrer Policy, No-Sniff, HTTPS Upgrade) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests;" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <title>Khandelwal Food Mart — Scan &amp; Earn</title>
+
+  <!-- Speed Boost: Preconnect to CDNs & Firebase Servers -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="preload" as="image" href="./logo.png" />
+
+  <!-- Enforce HTTPS & Disable Production Debug Logs -->
+  <script>
+    (function () {
+      if (
+        window.location.protocol === "http:" &&
+        window.location.hostname !== "localhost" &&
+        window.location.hostname !== "127.0.0.1"
+      ) {
+        window.location.replace("https://" + window.location.host + window.location.pathname + window.location.search);
+      }
+      if (window.location.hostname.endsWith("github.io")) {
+        const noop = function () {};
+        console.log = noop;
+        console.debug = noop;
+        console.info = noop;
+        console.warn = noop;
+      }
+    })();
+  </script>
+
+  <!-- App Favicon & Home Screen Icons (logo.png) -->
+  <link rel="icon" type="image/png" href="./logo.png" width="64" height="64" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+
+  <!-- Dynamic PWA Manifest for Android Add to Home Screen -->
+  <script>
+    (function () {
+      try {
+        const logoUrl = new URL("logo.png", window.location.href).href;
+        const manifest = {
+          name: "Khandelwal Food Mart - Scan & Earn",
+          short_name: "KFM Star Card",
+          start_url: "./",
+          display: "standalone",
+          orientation: "portrait",
+          background_color: "#f4f4f5",
+          theme_color: "#f59e0b",
+          icons: [
+            { src: logoUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: logoUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React & Babel -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
   <style>
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
+      background-color: #f4f4f5;
+      color: #18181b;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
     }
-    html, body {
-      width: 100%;
-      height: 100%;
-      background: #070403;
-      overflow: hidden;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #fff;
+
+    input, select, textarea {
+      font-size: 16px !important;
+      touch-action: manipulation;
     }
-    canvas {
-      display: block;
-      width: 100vw;
-      height: 100dvh;
-      touch-action: none;
+
+    button, a, label {
+      touch-action: manipulation;
     }
-    #start-gate {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(72, 26, 16, 0.95), rgba(5, 3, 2, 0.99));
+
+    .safe-top {
+      padding-top: max(10px, env(safe-area-inset-top));
+    }
+
+    .safe-bottom {
+      padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 18px));
+    }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.24s ease-out forwards;
+    }
+
+    .surface-card {
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      box-shadow: 0 2px 10px rgba(24, 24, 27, 0.04);
+      touch-action: pan-y;
+    }
+
+    .sunset-card {
+      background: linear-gradient(155deg, #fef9c3 0%, #fef08a 45%, #fde68a 100%);
+      border: 1px solid #fcd34d;
+      color: #18181b;
+    }
+
+    .primary-action-btn {
+      background-color: #f59e0b;
+      color: #18181b;
+      font-weight: 700;
+      min-height: 46px;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .primary-action-btn:hover {
+      background-color: #eab308;
+    }
+
+    .primary-action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .secondary-dark-btn {
+      background-color: #27272a;
+      color: #ffffff;
+      font-weight: 700;
+      min-height: 44px;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .secondary-dark-btn:hover {
+      background-color: #18181b;
+    }
+
+    .secondary-dark-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* 0ms Instant Splash Screen (Soothing Sunset Yellow, Grey & White) */
+    .kfm-splash {
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      padding: 28px;
+      background-color: #fef9c3;
+      color: #18181b;
       text-align: center;
-      z-index: 50;
+      padding: 24px;
+      font-family: system-ui, -apple-system, sans-serif;
     }
-    .intro-tag {
+    .kfm-splash img {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      border: 2px solid #f59e0b;
+      background: #ffffff;
+      margin-bottom: 12px;
+      object-fit: cover;
+    }
+    .kfm-splash-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #18181b;
+    }
+    .kfm-splash-sub {
       font-size: 12px;
-      letter-spacing: 0.18em;
-      color: #fbbf24;
-      text-transform: uppercase;
-      font-weight: 700;
+      color: #52525b;
+      font-weight: 600;
+      margin-top: 4px;
     }
-    .intro-title {
-      font-size: clamp(22px, 5vw, 32px);
-      font-weight: 800;
-      line-height: 1.25;
-      max-width: 360px;
-      color: #fffbeb;
-    }
-    .play-btn {
-      margin-top: 8px;
-      background: linear-gradient(135deg, #fde047, #f59e0b);
-      color: #181008;
-      border: none;
-      padding: 15px 36px;
-      border-radius: 999px;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 14px 38px rgba(245, 158, 11, 0.45);
-      transition: transform 0.14s ease;
-    }
-    .play-btn:active {
-      transform: scale(0.95);
-    }
-    #top-banner {
-      position: fixed;
-      top: max(18px, env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(92vw, 480px);
-      text-align: center;
-      z-index: 20;
-      pointer-events: none;
-    }
-    #tease-text {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #fef3c7;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
-      min-height: 22px;
-    }
-    #attempt-pill {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      font-size: 11px;
-      font-weight: 700;
-      color: #fde68a;
-    }
-    #tricky-btn {
-      position: fixed;
-      left: 50%;
-      bottom: max(76px, calc(env(safe-area-inset-bottom) + 54px));
-      transform: translateX(-50%);
-      background: linear-gradient(135deg, #fde047, #f59e0b);
-      color: #181008;
-      border: none;
-      padding: 13px 26px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.42);
-      z-index: 30;
-      transition: left 0.16s ease, top 0.16s ease, bottom 0.16s ease, transform 0.12s ease;
-      white-space: nowrap;
-    }
-    #tricky-btn.unlocked {
-      background: linear-gradient(135deg, #fb7185, #f43f5e);
-      color: #fff;
-      box-shadow: 0 12px 32px rgba(244, 63, 94, 0.45);
-    }
-    #letter-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(9px);
-      -webkit-backdrop-filter: blur(9px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 22px;
-      z-index: 45;
-    }
-    #letter-modal.open {
+    .kfm-splash-dots {
       display: flex;
+      gap: 6px;
+      margin-top: 16px;
     }
-    .letter-card {
-      width: min(92vw, 380px);
-      background: linear-gradient(160deg, #fffbeb, #fde68a);
-      color: #1f130a;
-      border-radius: 24px;
-      padding: 24px 22px 20px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
-      text-align: center;
-      animation: popIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15);
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.86) translateY(14px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .letter-title {
-      font-size: 19px;
-      font-weight: 800;
-      margin-bottom: 10px;
-      color: #78350f;
-    }
-    .letter-body {
-      font-size: 14.5px;
-      line-height: 1.62;
-      color: #29170b;
-      margin-bottom: 18px;
-      white-space: pre-line;
-    }
-    .close-letter-btn {
-      background: #1f130a;
-      color: #fde68a;
-      border: none;
-      padding: 10px 24px;
+    .kfm-splash-dots span {
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      background: #d97706;
+      animation: pulseDot 1s infinite ease-in-out;
     }
-    #controls {
-      position: fixed;
-      bottom: max(16px, env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      display: none;
-      gap: 8px;
-      z-index: 25;
-    }
-    .ctrl-btn {
-      background: rgba(22, 14, 9, 0.84);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(251, 191, 36, 0.42);
-      color: #fde68a;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .ctrl-btn:active {
-      transform: scale(0.95);
-    }
+    .kfm-splash-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .kfm-splash-dots span:nth-child(3) { animation-delay: 0.4s; }
   </style>
 </head>
-<body>
-  <div id="start-gate">
-    <div class="intro-tag">To by beloved Dilruba</div>
-    <div id="intro-title" class="intro-title">Kya tumhara secret message khul payega? 👀</div>
-    <button id="play-btn" class="play-btn">▶ Start Surprise</button>
-  </div>
-
-  <div id="top-banner">
-    <div id="tease-text"></div>
-    <div id="attempt-pill">Tries: 0 / 4</div>
-  </div>
-
-  <canvas id="scene"></canvas>
-
-  <button id="tricky-btn">💌 Unlock Secret Note</button>
-
-  <div id="letter-modal">
-    <div class="letter-card">
-      <div id="letter-heading" class="letter-title">Aakhir Pakad Hi Liya! ❤️</div>
-      <div id="letter-text" class="letter-body"></div>
-      <button id="close-letter-btn" class="close-letter-btn">Back to Screen</button>
+<body class="font-sans antialiased">
+  <!-- 0ms Instant Splash Screen until React mounts -->
+  <div id="root">
+    <div class="kfm-splash">
+      <img src="./logo.png" alt="KFM Logo" width="72" height="72" onerror="this.style.display='none'" />
+      <div class="kfm-splash-title">Khandelwal Food Mart</div>
+      <div class="kfm-splash-sub">Star Club Loyalty Card</div>
+      <div class="kfm-splash-dots"><span></span><span></span><span></span></div>
     </div>
   </div>
 
-  <div id="controls">
-    <button id="replay-btn" class="ctrl-btn">↺ Replay</button>
-    <button id="audio-btn" class="ctrl-btn">🔊 Sound</button>
-  </div>
+  <script type="text/babel" data-type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+      collection, addDoc, query, where,
+      onSnapshot, serverTimestamp, increment, getDocs
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  <audio id="song" preload="auto" loop></audio>
+    const { useState, useEffect, useRef } = React;
 
-  <script>
-    // =========================================================================
-    // EDITABLE SETTINGS (Yahan apni lines aur settings aaraam se badal sakte hain)
-    // =========================================================================
-    const CONFIG = {
-      photoSrc: "./photo.jpeg",
-      songSrc: "./Dilruba Dilnasheen.mp3",
-      introTitle: "Kya tumhara secret message khul payega? 👀",
-      initialTease: "Finger ghumakar glow saaf karo aur neeche wala button dabao ✨",
-      teaseMessages: [
-        "Arre! Itni jaldi kya hai? 😉",
-        "Thoda aur piche reh gaye... phir try karo! 😂",
-        "Pakad ke dikhao toh jaane! ✨",
-        "Ek baar aur... bas ab khulne hi wala hai! 🥺"
-      ],
-      unlockedLabel: "💌 Ab Padh Lo Apna Surprise!",
-      unlockAfterTries: 4,
-      letterHeading: "Aakhir Pakad Hi Liya! ❤️",
-      letterMessage:
-        "Betttteeeeeeeeee kyaaaaaaaa kr rhe ho leteeeeeeeeee leteeeeeeeeeeeee🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣",
-      revealDuration: 2.0,
-      heartCount: 42,
-      bgCenterColor: "#2b160c",
-      bgEdgeColor: "#060403",
-      photoRadius: 22
+    // ==========================================
+    // 1. FIREBASE CONFIG (Connected + Fast Parallel Auth)
+    // ==========================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyDqy3SmMrTyO1glyairloHUnVso306Ow2o",
+      authDomain: "kfm-loyalty.firebaseapp.com",
+      projectId: "kfm-loyalty",
+      storageBucket: "kfm-loyalty.firebasestorage.app",
+      messagingSenderId: "388917961664",
+      appId: "1:388917961664:web:2eca6ac24b0889a4845e25"
     };
 
-    const canvas = document.getElementById("scene");
-    const ctx = canvas.getContext("2d");
-    const song = document.getElementById("song");
-    const startGate = document.getElementById("start-gate");
-    const introTitle = document.getElementById("intro-title");
-    const teaseText = document.getElementById("tease-text");
-    const attemptPill = document.getElementById("attempt-pill");
-    const trickyBtn = document.getElementById("tricky-btn");
-    const controls = document.getElementById("controls");
-    const letterModal = document.getElementById("letter-modal");
-    const letterHeading = document.getElementById("letter-heading");
-    const letterText = document.getElementById("letter-text");
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-    introTitle.textContent = CONFIG.introTitle;
-    teaseText.textContent = CONFIG.initialTease;
-    letterHeading.textContent = CONFIG.letterHeading;
-    letterText.textContent = CONFIG.letterMessage;
-
-    song.src = CONFIG.songSrc;
-    song.load();
-
-    let W = (canvas.width = window.innerWidth);
-    let H = (canvas.height = window.innerHeight);
-
-    let floatingHearts = [];
-    let trailParticles = [];
-    let mistSpots = [];
-    let startTime = 0;
-    let running = false;
-    let dodgeCount = 0;
-    let isUnlocked = false;
-    let lastDodgeAt = 0;
-
-    let photoBox = { x: 0, y: 0, w: 0, h: 0 };
-
-    const img = new Image();
-    img.src = CONFIG.photoSrc;
-
-    function updateAttemptUI() {
-      const shown = Math.min(dodgeCount, CONFIG.unlockAfterTries);
-      attemptPill.textContent = isUnlocked
-        ? "Unlocked! Tap button to read ✨"
-        : `Tries: ${shown} / ${CONFIG.unlockAfterTries}`;
-    }
-
-    function initMistAndHearts() {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = window.innerHeight;
-      floatingHearts = Array.from({ length: CONFIG.heartCount }, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        size: 8 + Math.random() * 11,
-        vy: 0.45 + Math.random() * 0.85,
-        sway: Math.random() * Math.PI * 2,
-        swaySpeed: 0.8 + Math.random() * 1.4,
-        alpha: 0.18 + Math.random() * 0.42,
-        warm: Math.random() < 0.65
-      }));
-
-      mistSpots = Array.from({ length: 14 }, (_, idx) => ({
-        rx: 0.18 + ((idx * 37) % 64) / 100,
-        ry: 0.16 + ((idx * 53) % 66) / 100,
-        rad: 44 + (idx % 4) * 14,
-        cleared: false
-      }));
-    }
-
-    initMistAndHearts();
-    updateAttemptUI();
-
-    window.addEventListener("resize", () => {
-      initMistAndHearts();
-      if (!isUnlocked) {
-        trickyBtn.style.left = "50%";
-        trickyBtn.style.top = "auto";
-        trickyBtn.style.bottom = "max(76px, calc(env(safe-area-inset-bottom) + 54px))";
-        trickyBtn.style.transform = "translateX(-50%)";
-      }
-    });
-
-    function spawnTrail(x, y, count = 4) {
-      for (let i = 0; i < count; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = 0.9 + Math.random() * 3.8;
-        trailParticles.push({
-          x,
-          y,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 0.8,
-          r: 2 + Math.random() * 3.5,
-          alpha: 0.95,
-          decay: 0.018 + Math.random() * 0.015
+    let authInitPromise = null;
+    const ensureCustomerAuth = () => {
+      if (auth.currentUser) return Promise.resolve(auth.currentUser);
+      if (!authInitPromise) {
+        authInitPromise = new Promise((resolve, reject) => {
+          const unsub = onAuthStateChanged(auth, async (user) => {
+            if (user) {
+              unsub();
+              resolve(user);
+            } else {
+              try {
+                const cred = await signInAnonymously(auth);
+                unsub();
+                resolve(cred.user);
+              } catch (err) {
+                unsub();
+                authInitPromise = null;
+                reject(err);
+              }
+            }
+          });
         });
       }
-    }
+      return authInitPromise;
+    };
 
-    function clearMistNear(px, py) {
-      if (!photoBox.w || !photoBox.h) return;
-      for (let i = 0; i < mistSpots.length; i++) {
-        const ms = mistSpots[i];
-        if (ms.cleared) continue;
-        const sx = photoBox.x + ms.rx * photoBox.w;
-        const sy = photoBox.y + ms.ry * photoBox.h;
-        const dx = px - sx;
-        const dy = py - sy;
-        if (dx * dx + dy * dy < (ms.rad + 36) * (ms.rad + 36)) {
-          ms.cleared = true;
-          spawnTrail(sx, sy, 8);
-        }
+    ensureCustomerAuth().catch(() => {});
+
+    const isCurrentUserOwner = () => {
+      const user = auth.currentUser;
+      if (!user || user.isAnonymous) return false;
+      return user.providerData?.some((p) => p.providerId === "password");
+    };
+
+    // ==========================================
+    // 2. STORE & SECURITY SETTINGS
+    // ==========================================
+    const STORE_NAME = "Khandelwal Food Mart";
+    const SITE_URL = "https://lakshya9449.github.io/kfm-loyalty/";
+    const GOOGLE_REVIEW_URL = "https://maps.app.goo.gl/iGBTXhCznfrmEtUz9";
+    const MIN_BILL_AMOUNT = 1000;
+    const MAX_BILL_AMOUNT = 500000;
+    const STARS_FOR_REWARD = 5;
+
+    const ADMIN_IDLE_TIMEOUT_MS = 15 * 60 * 1000;
+
+    const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
+    const MAX_RAW_FILE_BYTES = 8 * 1024 * 1024;
+    const MAX_STORED_DATAURL_CHARS = 650000;
+    const BILL_COOLDOWN_MS = 30 * 1000;
+    const DEMAND_COOLDOWN_MS = 20 * 1000;
+
+    const INACTIVE_DAYS_LIMIT = 15;
+    const REMINDER_DAYS_CYCLE = 7;
+
+    // ==========================================
+    // 3. SECURITY HELPERS (XSS, CSRF, VALIDATION)
+    // ==========================================
+    const getSessionCsrfToken = () => {
+      let token = sessionStorage.getItem("kfm_csrf_token");
+      if (!token) {
+        const arr = new Uint8Array(24);
+        window.crypto.getRandomValues(arr);
+        token = Array.from(arr, (b) => b.toString(16).padStart(2, "0")).join("");
+        sessionStorage.setItem("kfm_csrf_token", token);
       }
+      return token;
+    };
+    const SESSION_CSRF_TOKEN = getSessionCsrfToken();
+
+    const verifyCsrfToken = (token) => Boolean(token && token === SESSION_CSRF_TOKEN);
+
+    const sanitizeText = (str, maxLen = 60) => {
+      if (typeof str !== "string") return "";
+      return str
+        .replace(/[<>"'`\\]/g, "")
+        .replace(/javascript:|data:|vbscript:|on\w+=/gi, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, maxLen);
+    };
+
+    const isSafeImageDataUrl = (url) => {
+      if (typeof url !== "string") return false;
+      return /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(url);
+    };
+
+    const isValidIndianPhone = (phone) => /^[6-9]\d{9}$/.test(phone);
+
+    const isFakeOrDemoPhone = (phone) => {
+      if (!isValidIndianPhone(phone)) return true;
+      const allSameDigit = /^(\d)\1{9}$/.test(phone);
+      const commonDummyList = new Set([
+        "1234567890",
+        "0123456789",
+        "9876543210",
+        "6789012345",
+        "9999999999",
+        "8888888888",
+        "7777777777",
+        "6666666666"
+      ]);
+      return allSameDigit || commonDummyList.has(phone);
+    };
+
+    const openSafeWhatsApp = (phone, message) => {
+      const clean = String(phone || "").replace(/\D/g, "").slice(-10);
+      if (!isValidIndianPhone(clean)) return;
+      const url = `https://wa.me/91${clean}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    };
+
+    const readCachedCustomer = (phone) => {
+      try {
+        if (!isValidIndianPhone(phone)) return null;
+        const raw = localStorage.getItem(`kfm_cust_cache_${phone}`);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    };
+
+    const writeCachedCustomer = (phone, data) => {
+      try {
+        if (!isValidIndianPhone(phone) || !data) return;
+        localStorage.setItem(
+          `kfm_cust_cache_${phone}`,
+          JSON.stringify({
+            phone: data.phone,
+            name: data.name,
+            stars: data.stars || 0,
+            totalApprovedBills: data.totalApprovedBills || 0,
+            rewardsEarned: data.rewardsEarned || 0
+          })
+        );
+      } catch (e) {}
+    };
+
+    function StoreLogo({ size = 40, className = "" }) {
+      const [imgError, setImgError] = useState(false);
+
+      if (imgError) {
+        return (
+          <div
+            style={{ width: size, height: size }}
+            className={`rounded-xl bg-amber-400 text-zinc-900 flex items-center justify-center font-extrabold text-sm shrink-0 ${className}`}
+          >
+            KFM
+          </div>
+        );
+      }
+
+      return (
+        <img
+          src="./logo.png"
+          alt="Khandelwal Food Mart"
+          width={size}
+          height={size}
+          decoding="async"
+          onError={() => setImgError(true)}
+          style={{ width: size, height: size }}
+          className={`rounded-xl object-cover bg-white border border-amber-300 shrink-0 ${className}`}
+        />
+      );
     }
 
-    function dodgeButton() {
-      if (isUnlocked) return;
-      const now = performance.now();
-      if (now - lastDodgeAt < 140) return;
-      lastDodgeAt = now;
+    const compressBillImage = (file) => {
+      return new Promise((resolve, reject) => {
+        if (!file || !ALLOWED_IMAGE_TYPES.includes(file.type)) {
+          return reject(new Error("Sirf JPG, PNG ya WEBP image file hi allowed hai."));
+        }
+        if (file.size > MAX_RAW_FILE_BYTES) {
+          return reject(new Error("File size 8 MB se kam honi chahiye."));
+        }
 
-      dodgeCount++;
-      spawnTrail(
-        trickyBtn.getBoundingClientRect().left + trickyBtn.offsetWidth * 0.5,
-        trickyBtn.getBoundingClientRect().top + trickyBtn.offsetHeight * 0.5,
-        14
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (event) => {
+          const img = new Image();
+          img.src = event.target.result;
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const MAX_WIDTH = 900;
+            const scale = MAX_WIDTH / img.width;
+            canvas.width = img.width > MAX_WIDTH ? MAX_WIDTH : img.width;
+            canvas.height = img.width > MAX_WIDTH ? img.height * scale : img.height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            let compressed = canvas.toDataURL("image/jpeg", 0.65);
+            if (compressed.length > MAX_STORED_DATAURL_CHARS) {
+              compressed = canvas.toDataURL("image/jpeg", 0.45);
+            }
+            if (compressed.length > MAX_STORED_DATAURL_CHARS || !isSafeImageDataUrl(compressed)) {
+              return reject(new Error("Image bahut badi ya invalid hai, chhoti photo chunein."));
+            }
+            resolve(compressed);
+          };
+          img.onerror = () => reject(new Error("Corrupt ya invalid image file."));
+        };
+        reader.onerror = () => reject(new Error("File read nahi ho payi."));
+      });
+    };
+
+    const toMillisSafe = (ts) => {
+      if (!ts) return null;
+      if (ts.toMillis) return ts.toMillis();
+      if (ts.seconds) return ts.seconds * 1000;
+      return null;
+    };
+
+    const formatDateTime = (ts) => {
+      const ms = toMillisSafe(ts);
+      if (!ms) return "Date pending";
+      const d = new Date(ms);
+      const datePart = d.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+      const timePart = d.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      });
+      return `${datePart} • ${timePart}`;
+    };
+
+    const getDaysSince = (ts) => {
+      const ms = toMillisSafe(ts);
+      if (!ms) return null;
+      return Math.floor((Date.now() - ms) / (1000 * 60 * 60 * 24));
+    };
+
+    const getReminderStatus = (cust) => {
+      const lastActMs = toMillisSafe(cust.lastActivityAt) || 0;
+      const lastRemMs = toMillisSafe(cust.lastReminderAt) || 0;
+      const latestTouchMs = Math.max(lastActMs, lastRemMs);
+
+      if (!latestTouchMs) {
+        return { due: true, daysSince: null, nextInDays: 0 };
+      }
+
+      const daysPassed = Math.floor((Date.now() - latestTouchMs) / (1000 * 60 * 60 * 24));
+      return {
+        due: daysPassed >= REMINDER_DAYS_CYCLE,
+        daysSince: daysPassed,
+        nextInDays: Math.max(0, REMINDER_DAYS_CYCLE - daysPassed)
+      };
+    };
+
+    function BillZoomModal({ src, title, onClose }) {
+      const [zoomed, setZoomed] = useState(false);
+
+      if (!src || !isSafeImageDataUrl(src)) return null;
+
+      return (
+        <div
+          onClick={onClose}
+          className="fixed inset-0 bg-black/95 z-50 flex flex-col"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="safe-top flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-zinc-800 text-white shrink-0"
+          >
+            <div className="min-w-0 pr-2">
+              <p className="text-xs font-bold truncate">{title || "Bill Receipt Photo"}</p>
+              <p className="text-[11px] text-zinc-400">
+                {zoomed ? "Scroll karke bill check karein" : "Photo ya Zoom button par tap karein"}
+              </p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setZoomed((z) => !z)}
+                className="px-3 py-2 rounded-lg bg-amber-400 text-zinc-900 font-bold text-xs"
+              >
+                {zoomed ? "Fit" : "Zoom 2x"}
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-3 py-2 rounded-lg bg-zinc-800 text-white font-bold text-xs"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className={`flex-1 overflow-auto flex ${
+              zoomed ? "items-start justify-start p-4" : "items-center justify-center p-3"
+            }`}
+          >
+            <img
+              src={src}
+              onClick={() => setZoomed((z) => !z)}
+              alt="Bill Receipt"
+              style={
+                zoomed
+                  ? { width: "185%", maxWidth: "none", cursor: "zoom-out" }
+                  : { maxHeight: "82dvh", maxWidth: "100%", cursor: "zoom-in" }
+              }
+              className="rounded-lg select-none"
+            />
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // MAIN APP (SUNSET YELLOW, GREY & WHITE SHELL)
+    // ==========================================
+    function App() {
+      const isAdminUrl = new URLSearchParams(window.location.search).get("admin") === "true";
+      const [mode, setMode] = useState(isAdminUrl ? "admin" : "customer");
+      const [backToast, setBackToast] = useState("");
+      const tapCountRef = useRef(0);
+      const tapTimerRef = useRef(null);
+      const lastBackPressRef = useRef(0);
+      const ignoreNextPopRef = useRef(false);
+
+      useEffect(() => {
+        try {
+          if (!window.history.state || !window.history.state.kfmGuard) {
+            window.history.replaceState({ kfmGuard: true }, "");
+            window.history.pushState({ kfmGuard: true, step: 1 }, "");
+          }
+        } catch (e) {}
+
+        const handlePopState = () => {
+          if (ignoreNextPopRef.current) {
+            ignoreNextPopRef.current = false;
+            return;
+          }
+
+          const backEvent = new CustomEvent("kfm:backbutton", { cancelable: true, detail: { handled: false } });
+          window.dispatchEvent(backEvent);
+
+          if (backEvent.detail.handled) {
+            try {
+              window.history.pushState({ kfmGuard: true, step: 1 }, "");
+            } catch (e) {}
+            return;
+          }
+
+          if (mode === "admin") {
+            setMode("customer");
+            try {
+              window.history.pushState({ kfmGuard: true, step: 1 }, "");
+            } catch (e) {}
+            return;
+          }
+
+          const now = Date.now();
+          if (now - lastBackPressRef.current < 2000) {
+            ignoreNextPopRef.current = true;
+            window.history.back();
+          } else {
+            lastBackPressRef.current = now;
+            setBackToast("Ek baar aur Back dabayein app band karne ke liye");
+            setTimeout(() => setBackToast(""), 2000);
+            try {
+              window.history.pushState({ kfmGuard: true, step: 1 }, "");
+            } catch (e) {}
+          }
+        };
+
+        window.addEventListener("popstate", handlePopState);
+        return () => window.removeEventListener("popstate", handlePopState);
+      }, [mode]);
+
+      const handleTitleTap = () => {
+        tapCountRef.current += 1;
+        if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+
+        if (tapCountRef.current >= 3) {
+          tapCountRef.current = 0;
+          setMode("admin");
+          return;
+        }
+
+        tapTimerRef.current = setTimeout(() => {
+          tapCountRef.current = 0;
+        }, 700);
+      };
+
+      return (
+        <div className="min-h-[100dvh] safe-bottom">
+          <header className="safe-top bg-white text-zinc-900 px-4 pb-3 flex items-center justify-between sticky top-0 z-30 select-none border-b border-zinc-200 shadow-xs">
+            <div onClick={handleTitleTap} className="cursor-pointer flex items-center gap-2.5 min-w-0">
+              <StoreLogo size={38} />
+              <div className="min-w-0">
+                <h1 className="font-bold text-[15px] tracking-tight leading-tight truncate text-zinc-900">{STORE_NAME}</h1>
+                <p className="text-[11px] text-amber-700 font-semibold">
+                  Star Club Loyalty
+                </p>
+              </div>
+            </div>
+
+            {mode === "admin" && (
+              <button
+                onClick={() => setMode("customer")}
+                className="text-xs bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border border-zinc-300 px-3 py-2 rounded-lg font-semibold shrink-0"
+              >
+                Customer View
+              </button>
+            )}
+          </header>
+
+          <main className="w-full max-w-[440px] mx-auto px-3.5 pt-3.5">
+            {mode === "customer" ? <CustomerPortal /> : <AdminPortal />}
+          </main>
+
+          {backToast && (
+            <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-zinc-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg z-50 whitespace-nowrap animate-fade-up">
+              {backToast}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // ==========================================
+    // CUSTOMER PORTAL (SUNSET YELLOW, GREY & WHITE)
+    // ==========================================
+    function CustomerPortal() {
+      const initialPhone = (() => {
+        const saved = localStorage.getItem("kfm_phone") || "";
+        return isValidIndianPhone(saved) && !isFakeOrDemoPhone(saved) ? saved : "";
+      })();
+
+      const [phone, setPhone] = useState(initialPhone);
+      const [name, setName] = useState("");
+      const [customer, setCustomer] = useState(() => (initialPhone ? readCachedCustomer(initialPhone) : null));
+      const [isNewUser, setIsNewUser] = useState(false);
+      const [loading, setLoading] = useState(false);
+
+      const [billNumber, setBillNumber] = useState("");
+      const [claimedAmount, setClaimedAmount] = useState("");
+      const [previewImage, setPreviewImage] = useState(null);
+      const [uploading, setUploading] = useState(false);
+      const [msg, setMsg] = useState(null);
+      const [myBills, setMyBills] = useState([]);
+      const [zoomBillData, setZoomBillData] = useState(null);
+
+      const [itemRequest, setItemRequest] = useState("");
+      const [requestSending, setRequestSending] = useState(false);
+      const [requestSentMsg, setRequestSentMsg] = useState("");
+
+      const [deferredPrompt, setDeferredPrompt] = useState(null);
+      const [showHomeScreenModal, setShowHomeScreenModal] = useState(false);
+      const [hideInstallBanner, setHideInstallBanner] = useState(() => localStorage.getItem("kfm_hide_install") === "1");
+
+      const [activePopup, setActivePopup] = useState(null);
+      const shownEventsRef = useRef(new Set());
+      const unsubRefs = useRef([]);
+
+      const goBackToNumberScreen = () => {
+        unsubRefs.current.forEach((fn) => fn && fn());
+        unsubRefs.current = [];
+        localStorage.removeItem("kfm_phone");
+        if (customer?.phone) {
+          localStorage.removeItem(`kfm_cust_cache_${customer.phone}`);
+        }
+        setCustomer(null);
+        setIsNewUser(false);
+        setMsg(null);
+      };
+
+      useEffect(() => {
+        const onBackBtn = (e) => {
+          if (zoomBillData) {
+            e.detail.handled = true;
+            setZoomBillData(null);
+          } else if (activePopup) {
+            e.detail.handled = true;
+            setActivePopup(null);
+          } else if (showHomeScreenModal) {
+            e.detail.handled = true;
+            setShowHomeScreenModal(false);
+          } else if (!customer && isNewUser) {
+            e.detail.handled = true;
+            setIsNewUser(false);
+            setName("");
+          }
+        };
+
+        window.addEventListener("kfm:backbutton", onBackBtn);
+        return () => window.removeEventListener("kfm:backbutton", onBackBtn);
+      }, [zoomBillData, activePopup, showHomeScreenModal, customer, isNewUser]);
+
+      useEffect(() => {
+        if (initialPhone) {
+          loadCustomer(initialPhone, Boolean(readCachedCustomer(initialPhone)));
+        }
+
+        const handleBeforeInstall = (e) => {
+          e.preventDefault();
+          setDeferredPrompt(e);
+        };
+        window.addEventListener("beforeinstallprompt", handleBeforeInstall);
+        return () => {
+          window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
+          unsubRefs.current.forEach((fn) => fn && fn());
+        };
+      }, []);
+
+      const handleSaveHomeScreen = async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const choice = await deferredPrompt.userChoice;
+          if (choice.outcome === "accepted") {
+            setDeferredPrompt(null);
+            setHideInstallBanner(true);
+            localStorage.setItem("kfm_hide_install", "1");
+          }
+        } else {
+          setShowHomeScreenModal(true);
+        }
+      };
+
+      const loadCustomer = async (cleanPhone, silentBackground = false) => {
+        if (!isValidIndianPhone(cleanPhone)) return;
+        if (!silentBackground) setLoading(true);
+
+        try {
+          await ensureCustomerAuth();
+          const custRef = doc(db, "customers", cleanPhone);
+          const snap = await getDoc(custRef);
+
+          if (!snap.exists()) {
+            localStorage.removeItem(`kfm_cust_cache_${cleanPhone}`);
+            setCustomer(null);
+            setIsNewUser(true);
+            setLoading(false);
+            return;
+          }
+
+          localStorage.setItem("kfm_phone", cleanPhone);
+          setIsNewUser(false);
+          const initialData = snap.data();
+          setCustomer(initialData);
+          writeCachedCustomer(cleanPhone, initialData);
+          setLoading(false);
+
+          unsubRefs.current.forEach((fn) => fn && fn());
+          unsubRefs.current = [];
+
+          const unsubCust = onSnapshot(custRef, (d) => {
+            if (d.exists()) {
+              const data = d.data();
+              setCustomer(data);
+              writeCachedCustomer(cleanPhone, data);
+
+              const rewardKey = `reward_unlocked_${cleanPhone}_${data.stars}_${data.rewardsEarned || 0}`;
+              if (
+                data.stars >= STARS_FOR_REWARD &&
+                !localStorage.getItem(rewardKey) &&
+                !shownEventsRef.current.has(rewardKey)
+              ) {
+                shownEventsRef.current.add(rewardKey);
+                localStorage.setItem(rewardKey, "1");
+                setActivePopup({
+                  type: "reward_complete",
+                  name: sanitizeText(data.name, 40),
+                  stars: data.stars
+                });
+              }
+            } else {
+              localStorage.removeItem("kfm_phone");
+              localStorage.removeItem(`kfm_cust_cache_${cleanPhone}`);
+              setCustomer(null);
+            }
+          });
+
+          const q = query(collection(db, "bill_submissions"), where("phone", "==", cleanPhone));
+          const unsubBills = onSnapshot(q, (qSnap) => {
+            const list = [];
+            qSnap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+            setMyBills(list);
+
+            const latestApproved = list.find((b) => b.status === "approved");
+            if (latestApproved) {
+              const seenKey = `kfm_seen_approved_${latestApproved.id}`;
+              if (!localStorage.getItem(seenKey) && !shownEventsRef.current.has(seenKey)) {
+                shownEventsRef.current.add(seenKey);
+                localStorage.setItem(seenKey, "1");
+                const awarded = latestApproved.starsAwarded || 1;
+                setActivePopup((prev) =>
+                  prev?.type === "reward_complete"
+                    ? prev
+                    : {
+                        type: "star_approved",
+                        billNumber: sanitizeText(latestApproved.billNumber, 20),
+                        starsAwarded: awarded
+                      }
+                );
+              }
+            }
+          });
+
+          unsubRefs.current = [unsubCust, unsubBills];
+        } catch (err) {
+          setLoading(false);
+          if (!silentBackground) {
+            alert("Firebase Auth/Rules check karein: Anonymous sign-in enable hona zaroori hai.");
+          }
+        }
+      };
+
+      const handleLogin = async (e) => {
+        e.preventDefault();
+        if (!verifyCsrfToken(SESSION_CSRF_TOKEN)) return;
+
+        const cleanPhone = phone.replace(/\D/g, "").slice(-10);
+        if (!isValidIndianPhone(cleanPhone)) {
+          return alert("Valid 10-digit Indian mobile number dalein (6-9 se shuru).");
+        }
+
+        if (isFakeOrDemoPhone(cleanPhone)) {
+          return alert("Demo/fake number (jaise 9999999999) allowed nahi hai. Kripya sahi 10-digit mobile number dalein.");
+        }
+
+        if (isNewUser) {
+          const cleanName = sanitizeText(name, 40).replace(/[^a-zA-Z\s.]/g, "").trim();
+          if (cleanName.length < 2) {
+            return alert("Apna sahi naam likhein (kam se kam 2 letters).");
+          }
+          setLoading(true);
+          try {
+            await ensureCustomerAuth();
+            const newProfile = {
+              phone: cleanPhone,
+              name: cleanName,
+              stars: 0,
+              totalApprovedBills: 0,
+              rewardsEarned: 0,
+              lastActivityAt: serverTimestamp()
+            };
+            await setDoc(doc(db, "customers", cleanPhone), newProfile);
+            writeCachedCustomer(cleanPhone, newProfile);
+            await loadCustomer(cleanPhone);
+          } catch (err) {
+            setLoading(false);
+            alert("Account create nahi ho paya. Firebase Anonymous Auth aur Rules check karein.");
+          }
+        } else {
+          await loadCustomer(cleanPhone);
+        }
+      };
+
+      const handleFile = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const compressed = await compressBillImage(file);
+          setPreviewImage(compressed);
+          setMsg(null);
+        } catch (err) {
+          e.target.value = "";
+          setPreviewImage(null);
+          setMsg({ type: "err", text: err.message });
+        }
+      };
+
+      const handleBillSubmit = async (e) => {
+        e.preventDefault();
+        if (!verifyCsrfToken(SESSION_CSRF_TOKEN)) return;
+
+        const lastUploadMs = Number(localStorage.getItem("kfm_last_bill_upload_ms") || 0);
+        const elapsed = Date.now() - lastUploadMs;
+        if (elapsed < BILL_COOLDOWN_MS) {
+          const waitSec = Math.ceil((BILL_COOLDOWN_MS - elapsed) / 1000);
+          return setMsg({ type: "err", text: `Kripya ${waitSec} second ruk kar agla bill upload karein.` });
+        }
+
+        const cleanBillNo = sanitizeText(billNumber, 20)
+          .toUpperCase()
+          .replace(/[^A-Z0-9\-\/]/g, "");
+        const amt = claimedAmount ? Math.floor(Number(claimedAmount)) : 0;
+
+        if (!cleanBillNo || cleanBillNo.length < 2) {
+          return setMsg({ type: "err", text: "Valid Invoice / Bill Number likhein (letters/numbers only)." });
+        }
+        if (claimedAmount && (isNaN(amt) || amt < MIN_BILL_AMOUNT || amt > MAX_BILL_AMOUNT)) {
+          return setMsg({
+            type: "err",
+            text: `Bill amount ₹${MIN_BILL_AMOUNT} se ₹${MAX_BILL_AMOUNT.toLocaleString("en-IN")} ke beech hona chahiye.`
+          });
+        }
+        if (!previewImage || !isSafeImageDataUrl(previewImage)) {
+          return setMsg({ type: "err", text: "Valid bill image (JPG/PNG/WEBP) upload karein." });
+        }
+
+        setUploading(true);
+        setMsg(null);
+
+        try {
+          await ensureCustomerAuth();
+          const dupQ = query(collection(db, "bill_submissions"), where("billNumber", "==", cleanBillNo));
+          const dupSnap = await getDocs(dupQ);
+          if (dupSnap.docs.some((d) => d.data().status !== "rejected")) {
+            setUploading(false);
+            return setMsg({ type: "err", text: `Invoice #${cleanBillNo} pehle hi upload ho chuka hai.` });
+          }
+
+          await addDoc(collection(db, "bill_submissions"), {
+            phone: customer.phone,
+            customerName: sanitizeText(customer.name, 40),
+            billNumber: cleanBillNo,
+            claimedAmount: amt,
+            imageBase64: previewImage,
+            status: "pending",
+            starsAwarded: 0,
+            createdAt: serverTimestamp()
+          });
+
+          await updateDoc(doc(db, "customers", customer.phone), {
+            lastActivityAt: serverTimestamp()
+          });
+
+          localStorage.setItem("kfm_last_bill_upload_ms", String(Date.now()));
+          setBillNumber("");
+          setClaimedAmount("");
+          setPreviewImage(null);
+          setMsg({
+            type: "ok",
+            text: "Bill upload ho gaya. Verification ke baad Star add ho jayega."
+          });
+
+          setActivePopup({
+            type: "upload_success",
+            billNumber: cleanBillNo
+          });
+        } catch (err) {
+          setMsg({ type: "err", text: "Upload nahi ho paya. Internet ya Firebase Rules check karein." });
+        }
+        setUploading(false);
+      };
+
+      const handleItemRequestSubmit = async (e) => {
+        e.preventDefault();
+        if (!verifyCsrfToken(SESSION_CSRF_TOKEN)) return;
+
+        const lastReqMs = Number(localStorage.getItem("kfm_last_demand_ms") || 0);
+        const elapsed = Date.now() - lastReqMs;
+        if (elapsed < DEMAND_COOLDOWN_MS) {
+          const waitSec = Math.ceil((DEMAND_COOLDOWN_MS - elapsed) / 1000);
+          return alert(`Kripya ${waitSec} second ruk kar agla item bhejein.`);
+        }
+
+        const cleanItem = sanitizeText(itemRequest, 80);
+        if (cleanItem.length < 2) return;
+
+        setRequestSending(true);
+        try {
+          await ensureCustomerAuth();
+          await addDoc(collection(db, "item_requests"), {
+            phone: customer.phone,
+            customerName: sanitizeText(customer.name, 40),
+            itemName: cleanItem,
+            createdAt: serverTimestamp()
+          });
+          localStorage.setItem("kfm_last_demand_ms", String(Date.now()));
+          setItemRequest("");
+          setRequestSentMsg(`"${cleanItem}" note kar liya hai. Samaan aate hi WhatsApp par batayenge.`);
+          setTimeout(() => setRequestSentMsg(""), 5000);
+        } catch (err) {
+          alert("Request send nahi ho payi, dubara try karein.");
+        }
+        setRequestSending(false);
+      };
+
+      const RiceExclusionNotice = () => (
+        <div className="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 text-xs text-zinc-800 leading-relaxed">
+          <p className="font-bold text-amber-950">Zaroori Soochna (10 December Ke Baad)</p>
+          <p className="mt-1 text-zinc-700">
+            10 December ke baad Stars sirf <strong>Rice (Chawal) ko chhodkar</strong> baaki bill amount par hi milenge{" "}
+            <span className="text-zinc-600">(Bill amount exclusive of Rice)</span>.
+          </p>
+        </div>
       );
 
-      if (dodgeCount >= CONFIG.unlockAfterTries) {
-        isUnlocked = true;
-        trickyBtn.classList.add("unlocked");
-        trickyBtn.textContent = CONFIG.unlockedLabel;
-        trickyBtn.style.left = "50%";
-        trickyBtn.style.top = "auto";
-        trickyBtn.style.bottom = "max(76px, calc(env(safe-area-inset-bottom) + 54px))";
-        trickyBtn.style.transform = "translateX(-50%) scale(1.04)";
-        teaseText.textContent = "Chalo maan liya, ab khol lo apna surprise! ❤️";
-        updateAttemptUI();
-        return;
+      // ==========================================
+      // WELCOME & LOGIN VIEW
+      // ==========================================
+      if (!customer) {
+        return (
+          <div className="space-y-3.5">
+            {isNewUser && (
+              <button
+                type="button"
+                onClick={() => {
+                  setIsNewUser(false);
+                  setName("");
+                }}
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white border border-zinc-200 text-xs font-bold text-zinc-700"
+              >
+                ← Number Badlein
+              </button>
+            )}
+
+            <div className="sunset-card rounded-2xl p-5 shadow-xs">
+              <div className="flex items-center gap-3">
+                <StoreLogo size={44} />
+                <div>
+                  <p className="text-[11px] uppercase tracking-wider text-amber-800 font-bold">
+                    Loyalty Rewards
+                  </p>
+                  <h2 className="text-lg font-bold leading-snug mt-0.5 text-zinc-900">
+                    Har ₹{MIN_BILL_AMOUNT}+ Bill Par Earn Karein Stars
+                  </h2>
+                </div>
+              </div>
+              <p className="text-xs text-zinc-700 mt-3 leading-relaxed">
+                <strong>{STARS_FOR_REWARD} Stars</strong> poore karne par store ke special offers aur gifts unlock hote hain.
+              </p>
+
+              <div className="grid grid-cols-3 gap-2 mt-4 text-center">
+                <div className="bg-white/80 rounded-xl p-2.5 border border-amber-200/80">
+                  <p className="text-xs font-bold text-amber-800">Step 1</p>
+                  <p className="text-[11px] text-zinc-700 mt-0.5">Shop ₹{MIN_BILL_AMOUNT}+</p>
+                </div>
+                <div className="bg-white/80 rounded-xl p-2.5 border border-amber-200/80">
+                  <p className="text-xs font-bold text-amber-800">Step 2</p>
+                  <p className="text-[11px] text-zinc-700 mt-0.5">Upload Bill</p>
+                </div>
+                <div className="bg-white/80 rounded-xl p-2.5 border border-amber-200/80">
+                  <p className="text-xs font-bold text-amber-800">Step 3</p>
+                  <p className="text-[11px] text-zinc-700 mt-0.5">Get Reward</p>
+                </div>
+              </div>
+            </div>
+
+            <RiceExclusionNotice />
+
+            <div className="surface-card rounded-2xl p-5">
+              <h3 className="text-base font-bold text-zinc-900">
+                Apna Star Card Dekhein
+              </h3>
+              <p className="text-xs text-zinc-500 mt-0.5">
+                Apna 10-digit mobile number dalein
+              </p>
+
+              <form onSubmit={handleLogin} className="space-y-3.5 mt-4">
+                <div>
+                  <label className="block text-xs font-semibold text-zinc-700 mb-1">
+                    Mobile Number
+                  </label>
+                  <input
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel-national"
+                    maxLength={10}
+                    pattern="[6-9][0-9]{9}"
+                    placeholder="10-digit mobile number"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                    className="w-full px-3.5 py-3 bg-zinc-50 border border-zinc-300 focus:bg-white focus:border-amber-500 rounded-xl font-semibold text-zinc-900 tracking-wider outline-none"
+                    required
+                  />
+                </div>
+
+                {isNewUser && (
+                  <div className="animate-fade-up bg-amber-50/80 p-3.5 rounded-xl border border-amber-200">
+                    <label className="block text-xs font-semibold text-zinc-800 mb-1">
+                      Naya Account — Apna Naam Likhein
+                    </label>
+                    <input
+                      type="text"
+                      autoComplete="name"
+                      maxLength={40}
+                      placeholder="Apna naam likhein"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="w-full px-3.5 py-2.5 bg-white border border-zinc-300 focus:border-amber-500 rounded-xl text-zinc-900 outline-none"
+                      required
+                    />
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="primary-action-btn w-full text-sm py-3 rounded-xl"
+                >
+                  {loading ? "Checking..." : isNewUser ? "Star Card Banayein" : "Card Kholein"}
+                </button>
+              </form>
+            </div>
+          </div>
+        );
       }
 
-      const msgIdx = (dodgeCount - 1) % CONFIG.teaseMessages.length;
-      teaseText.textContent = CONFIG.teaseMessages[msgIdx];
-      updateAttemptUI();
+      // ==========================================
+      // LOGGED-IN CUSTOMER DASHBOARD
+      // ==========================================
+      const rewardReady = customer.stars >= STARS_FOR_REWARD;
+      const progressPct = Math.min(100, Math.round(((customer.stars || 0) / STARS_FOR_REWARD) * 100));
+      const pendingCount = myBills.filter((b) => b.status === "pending").length;
+      const numericAmt = claimedAmount ? Number(claimedAmount) : 0;
 
-      const btnW = trickyBtn.offsetWidth || 180;
-      const btnH = trickyBtn.offsetHeight || 44;
-      const padX = 20;
-      const minY = Math.max(95, H * 0.16);
-      const maxY = Math.max(minY + 40, H - btnH - 125);
+      return (
+        <div className="space-y-3.5">
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={goBackToNumberScreen}
+              className="inline-flex items-center gap-1 text-xs font-bold text-zinc-700 bg-white active:bg-zinc-100 px-3 py-2 rounded-xl border border-zinc-200"
+            >
+              ← Number Screen
+            </button>
+            <span className="text-[11px] text-zinc-500 font-medium">
+              Saved Card
+            </span>
+          </div>
 
-      const nextX = padX + Math.random() * Math.max(20, W - btnW - padX * 2);
-      const nextY = minY + Math.random() * Math.max(20, maxY - minY);
+          {/* POPUP MODAL FOR IMPORTANT UPDATES */}
+          {activePopup && (
+            <div
+              onClick={() => setActivePopup(null)}
+              className="fixed inset-0 bg-zinc-900/65 z-50 flex items-center justify-center p-4"
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="bg-white rounded-2xl max-w-xs w-full p-5 text-center shadow-xl border border-zinc-200 animate-fade-up"
+              >
+                {activePopup.type === "upload_success" && (
+                  <>
+                    <span className="inline-block bg-amber-100 text-amber-900 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                      Invoice #{activePopup.billNumber}
+                    </span>
+                    <h3 className="text-base font-bold text-zinc-900 mt-2">
+                      Bill Upload Ho Gaya
+                    </h3>
+                    <p className="text-xs text-zinc-600 mt-1 leading-relaxed">
+                      Verify hote hi aapka Star card mein jud jayega aur WhatsApp par update milega.
+                    </p>
 
-      trickyBtn.style.transform = "translate(0, 0)";
-      trickyBtn.style.bottom = "auto";
-      trickyBtn.style.left = `${Math.round(nextX)}px`;
-      trickyBtn.style.top = `${Math.round(nextY)}px`;
+                    <div className="mt-3.5 bg-amber-50 border border-amber-200 rounded-xl p-3">
+                      <p className="text-xs font-bold text-zinc-800">
+                        {STORE_NAME} ki service kaisi lagi?
+                      </p>
+                      <p className="text-[11px] text-zinc-600 mt-0.5">
+                        Google par 5-star review dekar support karein.
+                      </p>
+                      <a
+                        href={GOOGLE_REVIEW_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="primary-action-btn mt-2.5 w-full inline-flex items-center justify-center text-xs py-2.5 px-3 rounded-xl"
+                      >
+                        Rate Us on Google
+                      </a>
+                    </div>
+                  </>
+                )}
+
+                {activePopup.type === "star_approved" && (
+                  <>
+                    <span className="inline-block bg-amber-100 text-amber-900 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                      Approved
+                    </span>
+                    <h3 className="text-base font-bold text-zinc-900 mt-2">
+                      +{activePopup.starsAwarded} {activePopup.starsAwarded > 1 ? "Stars" : "Star"} Add Ho Gaye
+                    </h3>
+                    <p className="text-xs text-zinc-600 mt-1 leading-relaxed">
+                      Invoice #{activePopup.billNumber} verify ho gaya hai. Ab kul <strong>{customer.stars}/{STARS_FOR_REWARD} Stars</strong> hain.
+                    </p>
+                  </>
+                )}
+
+                {activePopup.type === "reward_complete" && (
+                  <>
+                    <span className="inline-block bg-amber-400 text-zinc-900 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                      5/5 Stars Complete
+                    </span>
+                    <h3 className="text-base font-bold text-zinc-900 mt-2">
+                      Reward Unlock Ho Gaya
+                    </h3>
+                    <p className="text-xs text-zinc-600 mt-1 leading-relaxed">
+                      Badhai ho {activePopup.name} ji! Offers and Gifts will be updated to you on WhatsApp soon.
+                    </p>
+                  </>
+                )}
+
+                <button
+                  onClick={() => setActivePopup(null)}
+                  className="secondary-dark-btn mt-4 w-full text-xs py-2.5 rounded-xl"
+                >
+                  Continue
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* HOME SCREEN INSTALL GUIDE MODAL */}
+          {showHomeScreenModal && (
+            <div
+              onClick={() => setShowHomeScreenModal(false)}
+              className="fixed inset-0 bg-zinc-900/65 z-50 flex items-center justify-center p-4"
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="bg-white rounded-2xl max-w-xs w-full p-5 shadow-xl border border-zinc-200 animate-fade-up"
+              >
+                <div className="text-center mb-3">
+                  <StoreLogo size={48} className="mx-auto mb-2" />
+                  <h3 className="text-base font-bold text-zinc-900">
+                    Home Screen Par Save Karein
+                  </h3>
+                  <p className="text-xs text-zinc-500 mt-0.5">
+                    Agli baar ek tap mein card kholein
+                  </p>
+                </div>
+
+                <div className="space-y-2.5 text-xs text-zinc-700 bg-zinc-50 p-3.5 rounded-xl border border-zinc-200">
+                  <div>
+                    <p className="font-bold text-zinc-900">Android (Chrome)</p>
+                    <p className="text-[11px] mt-0.5">
+                      Upar right mein <strong>3 dots</strong> par tap karein aur <strong>Add to Home screen</strong> chunein.
+                    </p>
+                  </div>
+                  <div className="pt-2 border-t border-zinc-200">
+                    <p className="font-bold text-zinc-900">iPhone (Safari)</p>
+                    <p className="text-[11px] mt-0.5">
+                      Neeche <strong>Share</strong> button dabakar <strong>Add to Home Screen</strong> par tap karein.
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => setShowHomeScreenModal(false)}
+                  className="primary-action-btn mt-4 w-full text-xs py-2.5 rounded-xl"
+                >
+                  Theek Hai
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* SAVE CARD ON HOME SCREEN BANNER */}
+          {!hideInstallBanner && (
+            <div className="surface-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={handleSaveHomeScreen}
+                className="flex items-center gap-2.5 text-left flex-1 min-w-0"
+              >
+                <StoreLogo size={32} />
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-zinc-900 leading-tight truncate">
+                    Save Star Card on Home Screen
+                  </p>
+                  <p className="text-[11px] text-zinc-500 truncate">1-tap access ke liye icon save karein</p>
+                </div>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setHideInstallBanner(true);
+                  localStorage.setItem("kfm_hide_install", "1");
+                }}
+                className="text-zinc-400 active:text-zinc-600 text-xs px-2 py-1.5"
+                title="Dismiss"
+              >
+                ✕
+              </button>
+            </div>
+          )}
+
+          {/* SUNSET YELLOW & WHITE STAR CARD */}
+          <div className="sunset-card rounded-2xl p-5 shadow-xs">
+            <div className="flex justify-between items-start gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <StoreLogo size={42} />
+                <div className="min-w-0">
+                  <p className="text-[11px] font-bold text-amber-900 uppercase tracking-wider">
+                    Star Club Member
+                  </p>
+                  <h2 className="text-lg font-bold mt-0.5 leading-tight truncate text-zinc-900">{customer.name}</h2>
+                  <p className="text-xs text-zinc-700 font-medium">+91 {customer.phone}</p>
+                </div>
+              </div>
+              <button
+                onClick={goBackToNumberScreen}
+                className="text-xs bg-white/85 active:bg-white px-3 py-2 rounded-lg font-bold text-zinc-800 border border-amber-300 shrink-0"
+              >
+                Change
+              </button>
+            </div>
+
+            <div className="my-4 bg-white/80 rounded-xl p-3.5 border border-amber-300/80">
+              <div className="flex justify-between items-center text-xs mb-2">
+                <span className="text-zinc-700 font-semibold">Stars Progress</span>
+                <span className="font-bold text-amber-900">
+                  {customer.stars} / {STARS_FOR_REWARD} Stars ({progressPct}%)
+                </span>
+              </div>
+
+              <div className="w-full h-2 bg-zinc-200 rounded-full overflow-hidden mb-3">
+                <div
+                  className="h-full bg-amber-500 rounded-full transition-all duration-300"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+
+              <div className="grid grid-cols-5 gap-1.5">
+                {Array.from({ length: STARS_FOR_REWARD }).map((_, i) => {
+                  const filled = i < customer.stars;
+                  const isFinalGift = i === STARS_FOR_REWARD - 1;
+                  return (
+                    <div
+                      key={i}
+                      className={`h-14 rounded-xl flex flex-col items-center justify-center border ${
+                        filled
+                          ? "bg-amber-400 border-amber-600 text-zinc-950 font-bold"
+                          : "bg-zinc-100 border-dashed border-zinc-300 text-zinc-500"
+                      }`}
+                    >
+                      <span className="text-base font-extrabold leading-none">
+                        {filled ? "★" : isFinalGift ? "Gift" : "☆"}
+                      </span>
+                      <span className="text-[10px] font-bold mt-1">
+                        {isFinalGift ? "5th" : `#${i + 1}`}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="bg-white/75 border border-amber-300/80 rounded-xl p-3 text-xs text-zinc-800 leading-relaxed">
+              {rewardReady ? (
+                <p className="font-bold text-zinc-900">
+                  Aapka Card complete ho gaya hai. Offers and Gifts will be updated to you on WhatsApp.
+                </p>
+              ) : (
+                <p>
+                  Offers and Gifts will be updated to you on WhatsApp once you complete the Card.
+                </p>
+              )}
+            </div>
+          </div>
+
+          <RiceExclusionNotice />
+
+          {pendingCount > 0 && (
+            <div className="bg-amber-50 border border-amber-200 text-amber-950 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+              <p className="font-semibold">
+                {pendingCount} {pendingCount > 1 ? "bills" : "bill"} verification mein hain.
+              </p>
+              <span className="bg-amber-200 text-amber-950 font-bold px-2 py-0.5 rounded-md text-[11px]">
+                Pending
+              </span>
+            </div>
+          )}
+
+          {/* BILL UPLOAD CARD */}
+          <div className="surface-card rounded-2xl p-5">
+            <h3 className="font-bold text-zinc-900 text-sm">
+              Naya Bill Upload Karein (₹{MIN_BILL_AMOUNT}+)
+            </h3>
+            <p className="text-xs text-zinc-500 mt-0.5">
+              Bill ki clear photo upload karein. Approve hote hi Star add hoga.
+            </p>
+
+            {msg && (
+              <div
+                className={`mt-3 p-3 rounded-xl text-xs animate-fade-up ${
+                  msg.type === "ok"
+                    ? "bg-amber-50 text-zinc-900 border border-amber-300"
+                    : "bg-red-50 text-red-800 border border-red-200"
+                }`}
+              >
+                <p className="font-semibold">{msg.text}</p>
+
+                {msg.type === "ok" && (
+                  <div className="mt-2.5 pt-2.5 border-t border-amber-200 flex flex-col gap-2">
+                    <p className="text-[11px] text-zinc-700">
+                      Service pasand aayi? Google par <strong>5 stars</strong> dekar support karein.
+                    </p>
+                    <a
+                      href={GOOGLE_REVIEW_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="primary-action-btn w-full inline-flex items-center justify-center text-xs py-2 px-3 rounded-xl"
+                    >
+                      Rate Us on Google
+                    </a>
+                  </div>
+                )}
+              </div>
+            )}
+
+            <form onSubmit={handleBillSubmit} className="space-y-3 mt-3.5">
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-xs font-semibold text-zinc-700 mb-1">
+                    Invoice No. <span className="text-red-600">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={20}
+                    placeholder="e.g. 1042"
+                    value={billNumber}
+                    onChange={(e) => setBillNumber(e.target.value)}
+                    className="w-full px-3 py-2.5 bg-zinc-50 border border-zinc-300 focus:bg-white focus:border-amber-500 rounded-xl font-semibold text-zinc-900 uppercase outline-none"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-zinc-700 mb-1">Amount (Optional)</label>
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    min={MIN_BILL_AMOUNT}
+                    max={MAX_BILL_AMOUNT}
+                    placeholder="1000+"
+                    value={claimedAmount}
+                    onChange={(e) => setClaimedAmount(e.target.value)}
+                    className="w-full px-3 py-2.5 bg-zinc-50 border border-zinc-300 focus:bg-white focus:border-amber-500 rounded-xl font-semibold text-zinc-900 outline-none"
+                  />
+                </div>
+              </div>
+
+              {numericAmt >= MIN_BILL_AMOUNT && numericAmt < 2000 && (
+                <div className="bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-xs text-amber-950">
+                  <strong>Tip:</strong> ₹2,000+ ki shopping par <strong>2 Stars</strong> milte hain. Agli baar ₹{2000 - numericAmt} aur add karke double star le sakte hain.
+                </div>
+              )}
+              {numericAmt >= 2000 && numericAmt <= MAX_BILL_AMOUNT && (
+                <div className="bg-zinc-100 border border-zinc-300 rounded-xl px-3 py-2 text-xs text-zinc-900 font-semibold">
+                  ₹{numericAmt} ke bill par {Math.floor(numericAmt / 1000)} Stars mil sakte hain (Rice chhodkar).
+                </div>
+              )}
+
+              <div>
+                <label className="block text-xs font-semibold text-zinc-700 mb-1">
+                  Bill Photo <span className="text-red-600">*</span>
+                </label>
+                <label className="border border-dashed border-zinc-300 active:border-amber-500 rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer bg-zinc-50/80">
+                  {previewImage && isSafeImageDataUrl(previewImage) ? (
+                    <div className="text-center">
+                      <img src={previewImage} className="max-h-44 rounded-lg mx-auto" />
+                      <span className="inline-block mt-2 text-xs font-semibold text-amber-800">
+                        Photo badalne ke liye tap karein
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="text-center py-2">
+                      <span className="text-xs font-bold text-zinc-800 block">
+                        Camera ya Gallery se Bill Photo Chunein
+                      </span>
+                      <span className="text-[11px] text-zinc-500 mt-0.5 block">JPG, PNG, WEBP • Max 8 MB</span>
+                    </div>
+                  )}
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    capture="environment"
+                    onChange={handleFile}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                disabled={uploading}
+                className="primary-action-btn w-full text-sm py-3 rounded-xl"
+              >
+                {uploading ? "Uploading..." : "Submit Bill"}
+              </button>
+            </form>
+          </div>
+
+          {/* MISSING ITEM / DEMAND REQUEST BOX */}
+          <div className="surface-card rounded-2xl p-4">
+            <h3 className="font-bold text-zinc-900 text-xs">
+              Koi Item Store Par Nahi Mila?
+            </h3>
+            <p className="text-[11px] text-zinc-500 mt-0.5">
+              Item ka naam likhein—aane par WhatsApp par batayenge.
+            </p>
+
+            {requestSentMsg && (
+              <div className="mt-2.5 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-zinc-900 text-xs font-medium">
+                {requestSentMsg}
+              </div>
+            )}
+
+            <form onSubmit={handleItemRequestSubmit} className="flex gap-2 mt-2.5">
+              <input
+                type="text"
+                maxLength={80}
+                placeholder="Jaise: Amul Cheese, Honey..."
+                value={itemRequest}
+                onChange={(e) => setItemRequest(e.target.value)}
+                className="flex-1 min-w-0 px-3.5 py-2.5 bg-zinc-50 border border-zinc-300 focus:bg-white focus:border-amber-500 rounded-xl text-zinc-900 outline-none"
+              />
+              <button
+                type="submit"
+                disabled={requestSending || !itemRequest.trim()}
+                className="secondary-dark-btn px-4 py-2.5 rounded-xl disabled:opacity-40 text-xs shrink-0"
+              >
+                {requestSending ? "..." : "Bhejein"}
+              </button>
+            </form>
+          </div>
+
+          {/* CUSTOMER BILL HISTORY */}
+          {myBills.length > 0 && (
+            <div className="surface-card rounded-2xl p-4">
+              <h3 className="font-bold text-zinc-800 text-xs uppercase tracking-wider mb-3">
+                Uploaded Bills ({myBills.length})
+              </h3>
+              <div className="space-y-2">
+                {myBills.map((b) => {
+                  const awarded = b.starsAwarded || 1;
+                  return (
+                    <div
+                      key={b.id}
+                      className="flex items-center justify-between gap-2 p-3 rounded-xl bg-zinc-50 border border-zinc-200/80"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-zinc-900">
+                          Invoice #{b.billNumber}
+                          {b.claimedAmount > 0 ? ` • ₹${b.claimedAmount}` : ""}
+                        </p>
+                        <p className="text-[11px] text-zinc-500 mt-0.5">
+                          {formatDateTime(b.createdAt)}
+                        </p>
+                        {b.status === "rejected" && b.rejectReason && (
+                          <p className="text-[11px] text-red-600 mt-0.5">Reason: {b.rejectReason}</p>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {isSafeImageDataUrl(b.imageBase64) && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setZoomBillData({
+                                src: b.imageBase64,
+                                title: `Invoice #${b.billNumber} (${formatDateTime(b.createdAt)})`
+                              })
+                            }
+                            className="px-2.5 py-1.5 rounded-lg bg-white border border-zinc-300 text-[11px] font-semibold text-zinc-700"
+                          >
+                            Bill
+                          </button>
+                        )}
+                        <span
+                          className={`text-[11px] font-bold px-2.5 py-1 rounded-full ${
+                            b.status === "pending"
+                              ? "bg-amber-100 text-amber-900"
+                              : b.status === "approved"
+                              ? "bg-amber-400 text-zinc-950"
+                              : "bg-red-100 text-red-800"
+                          }`}
+                        >
+                          {b.status === "pending"
+                            ? "Pending"
+                            : b.status === "approved"
+                            ? `+${awarded} ${awarded > 1 ? "Stars" : "Star"}`
+                            : "Rejected"}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {zoomBillData && (
+            <BillZoomModal
+              src={zoomBillData.src}
+              title={zoomBillData.title}
+              onClose={() => setZoomBillData(null)}
+            />
+          )}
+        </div>
+      );
     }
 
-    trickyBtn.addEventListener("pointerenter", () => {
-      if (running && !isUnlocked) dodgeButton();
-    });
+    // ==========================================
+    // ADMIN PORTAL (OWNER DASHBOARD + SAFE CLEANUP MODE)
+    // ==========================================
+    function AdminPortal() {
+      const [unlocked, setUnlocked] = useState(() => isCurrentUserOwner());
+      const [ownerEmail, setOwnerEmail] = useState(() => localStorage.getItem("kfm_owner_email") || "");
+      const [ownerPassword, setOwnerPassword] = useState("");
+      const [authLoading, setAuthLoading] = useState(false);
+      const [authError, setAuthError] = useState("");
+      const lastAdminTouchRef = useRef(Date.now());
 
-    trickyBtn.addEventListener("click", (e) => {
-      if (!running) return;
-      if (!isUnlocked) {
+      const [tab, setTab] = useState("pending");
+      const [customerFilter, setCustomerFilter] = useState("all");
+      const [searchQuery, setSearchQuery] = useState("");
+      const [cleanupMode, setCleanupMode] = useState(false);
+      const [deletingPhone, setDeletingPhone] = useState("");
+      const [pendingBills, setPendingBills] = useState([]);
+      const [customers, setCustomers] = useState([]);
+      const [itemRequests, setItemRequests] = useState([]);
+      const [starInputs, setStarInputs] = useState({});
+      const [zoomData, setZoomData] = useState(null);
+
+      const [selectedRecordPhone, setSelectedRecordPhone] = useState("");
+      const [recordSearch, setRecordSearch] = useState("");
+      const [customerRecordBills, setCustomerRecordBills] = useState([]);
+      const [loadingRecords, setLoadingRecords] = useState(false);
+
+      const lockAdminSession = async (showIdleAlert = false) => {
+        setUnlocked(false);
+        setCleanupMode(false);
+        setOwnerPassword("");
+        try {
+          await signOut(auth);
+          authInitPromise = null;
+          await ensureCustomerAuth();
+        } catch (e) {}
+        if (showIdleAlert) {
+          alert("15 minute inactivity ke baad Owner Dashboard auto-lock ho gaya hai.");
+        }
+      };
+
+      useEffect(() => {
+        const onAdminBack = (e) => {
+          if (zoomData) {
+            e.detail.handled = true;
+            setZoomData(null);
+          } else if (unlocked && tab === "records" && selectedRecordPhone) {
+            e.detail.handled = true;
+            setSelectedRecordPhone("");
+          } else if (unlocked && tab !== "pending") {
+            e.detail.handled = true;
+            setCleanupMode(false);
+            setTab("pending");
+          }
+        };
+
+        window.addEventListener("kfm:backbutton", onAdminBack);
+        return () => window.removeEventListener("kfm:backbutton", onAdminBack);
+      }, [zoomData, unlocked, tab, selectedRecordPhone]);
+
+      useEffect(() => {
+        const timer = setInterval(() => {
+          if (unlocked && Date.now() - lastAdminTouchRef.current > ADMIN_IDLE_TIMEOUT_MS) {
+            lockAdminSession(true);
+          }
+        }, 5000);
+
+        const touchActivity = () => {
+          lastAdminTouchRef.current = Date.now();
+        };
+        window.addEventListener("pointerdown", touchActivity);
+        window.addEventListener("keydown", touchActivity);
+
+        return () => {
+          clearInterval(timer);
+          window.removeEventListener("pointerdown", touchActivity);
+          window.removeEventListener("keydown", touchActivity);
+        };
+      }, [unlocked]);
+
+      useEffect(() => {
+        if (!unlocked) return;
+
+        const qBills = query(collection(db, "bill_submissions"), where("status", "==", "pending"));
+        const unsub1 = onSnapshot(qBills, (snap) => {
+          const list = [];
+          snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+          setPendingBills(list);
+        });
+
+        const unsub2 = onSnapshot(collection(db, "customers"), (snap) => {
+          const list = [];
+          snap.forEach((d) => list.push(d.data()));
+          list.sort((a, b) => (b.totalApprovedBills || 0) - (a.totalApprovedBills || 0));
+          setCustomers(list);
+        });
+
+        const unsub3 = onSnapshot(collection(db, "item_requests"), (snap) => {
+          const list = [];
+          snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+          setItemRequests(list);
+        });
+
+        return () => {
+          unsub1();
+          unsub2();
+          unsub3();
+        };
+      }, [unlocked]);
+
+      useEffect(() => {
+        if (!unlocked || !selectedRecordPhone) {
+          setCustomerRecordBills([]);
+          return;
+        }
+
+        setLoadingRecords(true);
+        const qRec = query(collection(db, "bill_submissions"), where("phone", "==", selectedRecordPhone));
+        const unsubRec = onSnapshot(qRec, (snap) => {
+          const list = [];
+          snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+          setCustomerRecordBills(list);
+          setLoadingRecords(false);
+        });
+
+        return () => unsubRec();
+      }, [unlocked, selectedRecordPhone]);
+
+      const handleUnlockSubmit = async (e) => {
         e.preventDefault();
-        dodgeButton();
-        return;
+        if (!verifyCsrfToken(SESSION_CSRF_TOKEN)) return;
+
+        const cleanEmail = ownerEmail.trim().toLowerCase();
+        if (!cleanEmail || !ownerPassword) return;
+
+        setAuthLoading(true);
+        setAuthError("");
+        try {
+          await signInWithEmailAndPassword(auth, cleanEmail, ownerPassword);
+          localStorage.setItem("kfm_owner_email", cleanEmail);
+          setOwnerPassword("");
+          lastAdminTouchRef.current = Date.now();
+          setUnlocked(true);
+        } catch (err) {
+          const code = err?.code || "";
+          if (code === "auth/too-many-requests") {
+            setAuthError("Bahut zyada galat tries. Thodi der baad dubara try karein.");
+          } else if (code === "auth/operation-not-allowed") {
+            setAuthError("Firebase Console mein Email/Password Sign-in enable karein.");
+          } else {
+            setAuthError("Galat Owner Email ya Password.");
+          }
+        }
+        setAuthLoading(false);
+      };
+
+      const getStarsForBill = (bill) => {
+        if (starInputs[bill.id] !== undefined) return Math.min(20, Math.max(1, Number(starInputs[bill.id]) || 1));
+        if (bill.claimedAmount >= 2000) return Math.min(20, Math.floor(bill.claimedAmount / 1000));
+        return 1;
+      };
+
+      const handleApprove = async (bill) => {
+        if (!verifyCsrfToken(SESSION_CSRF_TOKEN)) return;
+        const starsToGive = getStarsForBill(bill);
+        if (!starsToGive || starsToGive < 1) {
+          return alert("Kam se kam 1 Star select karein.");
+        }
+
+        const custRef = doc(db, "customers", bill.phone);
+        const snap = await getDoc(custRef);
+        const newStars = (snap.exists() ? snap.data().stars || 0 : 0) + starsToGive;
+
+        await updateDoc(custRef, {
+          stars: newStars,
+          totalApprovedBills: increment(1),
+          lastActivityAt: serverTimestamp()
+        });
+
+        await updateDoc(doc(db, "bill_submissions", bill.id), {
+          status: "approved",
+          starsAwarded: starsToGive
+        });
+
+        if (
+          window.confirm(
+            `Approved (+${starsToGive} ${starsToGive > 1 ? "Stars" : "Star"})!\n${bill.customerName} ke ab ${newStars} Stars ho gaye.\nWhatsApp message bhejna hai?`
+          )
+        ) {
+          const starLabel = `+${starsToGive} ${starsToGive > 1 ? "Stars" : "Star"}`;
+          const baseMsg =
+            newStars >= STARS_FOR_REWARD
+              ? `Namaste ${bill.customerName} ji! ${STORE_NAME} mein aapka Invoice #${bill.billNumber} verify ho gaya hai (${starLabel}) aur aapke ${STARS_FOR_REWARD}/${STARS_FOR_REWARD} Stars poore ho gaye hain! Aapka special Offer/Gift ready hai—agli shopping par counter par claim karein.`
+              : `Namaste ${bill.customerName} ji! ${STORE_NAME} mein aapka Invoice #${bill.billNumber} verify ho gaya hai (${starLabel}). Total Stars: ${newStars}/${STARS_FOR_REWARD}.`;
+          const fullMsg = `${baseMsg}\n\nTo view: ${SITE_URL}`;
+          openSafeWhatsApp(bill.phone, fullMsg);
+        }
+      };
+
+      const handleReject = async (bill) => {
+        if (!verifyCsrfToken(SESSION_CSRF_TOKEN)) return;
+        const rawReason = window.prompt("Reject reason likhein:", "Bill ₹1000 se kam hai ya photo clear nahi hai");
+        if (rawReason === null) return;
+        const cleanReason = sanitizeText(rawReason, 120) || "Criteria match nahi hua";
+        await updateDoc(doc(db, "bill_submissions", bill.id), {
+          status: "rejected",
+          rejectReason: cleanReason
+        });
+      };
+
+      const handleDirectAddStar = async (cust) => {
+        if (!verifyCsrfToken(SESSION_CSRF_TOKEN)) return;
+        if (!window.confirm(`"${cust.name}" (+91 ${cust.phone}) ke card mein direct +1 Star add karein?`)) return;
+
+        const newStars = (cust.stars || 0) + 1;
+        await updateDoc(doc(db, "customers", cust.phone), {
+          stars: newStars,
+          totalApprovedBills: increment(1),
+          lastActivityAt: serverTimestamp()
+        });
+
+        if (
+          window.confirm(
+            `+1 Star add ho gaya! Ab ${cust.name} ke ${newStars} Stars ho gaye.\nWhatsApp par update bhejna hai?`
+          )
+        ) {
+          const baseMsg =
+            newStars >= STARS_FOR_REWARD
+              ? `Namaste ${cust.name} ji! ${STORE_NAME} mein aapke card par +1 Star add ho gaya hai aur aapke ${STARS_FOR_REWARD}/${STARS_FOR_REWARD} Stars poore ho gaye hain! Aapka special Offer/Gift ready hai—agli shopping par counter par claim karein.`
+              : `Namaste ${cust.name} ji! ${STORE_NAME} mein aapke card par +1 Star add ho gaya hai. Total Stars: ${newStars}/${STARS_FOR_REWARD}.`;
+          const fullMsg = `${baseMsg}\n\nTo view: ${SITE_URL}`;
+          openSafeWhatsApp(cust.phone, fullMsg);
+        }
+      };
+
+      const handleRedeem = async (cust) => {
+        if (!verifyCsrfToken(SESSION_CSRF_TOKEN)) return;
+        if (!window.confirm(`${cust.name} ka reward redeem mark karein? (${STARS_FOR_REWARD} stars reset honge)`)) return;
+        await updateDoc(doc(db, "customers", cust.phone), {
+          stars: Math.max(0, cust.stars - STARS_FOR_REWARD),
+          rewardsEarned: increment(1),
+          lastActivityAt: serverTimestamp()
+        });
+      };
+
+      const handleDeleteCustomer = async (cust) => {
+        if (!verifyCsrfToken(SESSION_CSRF_TOKEN)) return;
+        if (!cleanupMode) {
+          return alert("Pehle upar se Cleanup Mode ON karein.");
+        }
+
+        const typed = window.prompt(
+          `⚠️ "${cust.name}" (+91 ${cust.phone}) ka customer profile aur unke sabhi bill records permanently delete ho jayenge.\n\nConfirm karne ke liye DELETE likhein:`,
+          ""
+        );
+        if (typed !== "DELETE") {
+          if (typed !== null) alert("Delete cancel kiya gaya. Exact DELETE likhna zaroori hai.");
+          return;
+        }
+
+        setDeletingPhone(cust.phone);
+        try {
+          const billsQ = query(collection(db, "bill_submissions"), where("phone", "==", cust.phone));
+          const billsSnap = await getDocs(billsQ);
+          for (const bDoc of billsSnap.docs) {
+            await deleteDoc(doc(db, "bill_submissions", bDoc.id));
+          }
+
+          await deleteDoc(doc(db, "customers", cust.phone));
+          if (selectedRecordPhone === cust.phone) {
+            setSelectedRecordPhone("");
+          }
+          alert(`"${cust.name}" (+91 ${cust.phone}) ka record delete ho gaya hai.`);
+        } catch (err) {
+          alert("Delete nahi ho paya. Firestore Rules mein customers aur bill_submissions par delete: if isOwner() check karein.");
+        }
+        setDeletingPhone("");
+      };
+
+      const handleSendReminder = async (cust, waMsg) => {
+        if (!verifyCsrfToken(SESSION_CSRF_TOKEN)) return;
+        openSafeWhatsApp(cust.phone, waMsg);
+        try {
+          await updateDoc(doc(db, "customers", cust.phone), {
+            lastReminderAt: serverTimestamp()
+          });
+        } catch (err) {}
+      };
+
+      const handleOpenCustomerRecords = (phone) => {
+        setSelectedRecordPhone(phone);
+        setTab("records");
+      };
+
+      const handleNotifyAndCloseDemand = async (req) => {
+        if (!verifyCsrfToken(SESSION_CSRF_TOKEN)) return;
+        const msg = `Namaste ${req.customerName} ji! ${STORE_NAME} par aapka manga hua item "${req.itemName}" store par aa gaya hai. Aap apni suvidha ke anusaar le sakte hain!\n\nTo view: ${SITE_URL}`;
+        openSafeWhatsApp(req.phone, msg);
+      };
+
+      const handleDeleteDemand = async (id) => {
+        if (!verifyCsrfToken(SESSION_CSRF_TOKEN)) return;
+        await deleteDoc(doc(db, "item_requests", id));
+      };
+
+      if (!unlocked) {
+        return (
+          <div className="surface-card rounded-2xl p-5 mt-2">
+            <StoreLogo size={48} className="mx-auto mb-3" />
+            <h2 className="text-base font-bold text-center text-zinc-900">Owner Login</h2>
+            <p className="text-xs text-center text-zinc-500 mt-0.5">
+              15-minute auto-lock enabled
+            </p>
+
+            {authError && (
+              <div className="mt-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold text-center">
+                {authError}
+              </div>
+            )}
+
+            <form onSubmit={handleUnlockSubmit} className="mt-4 space-y-3">
+              <div>
+                <label className="block text-xs font-semibold text-zinc-700 mb-1">
+                  Owner Email
+                </label>
+                <input
+                  type="email"
+                  autoComplete="username"
+                  placeholder="Enter owner email"
+                  value={ownerEmail}
+                  onChange={(e) => setOwnerEmail(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-300 rounded-xl outline-none focus:bg-white focus:border-amber-500"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-zinc-700 mb-1">
+                  Password
+                </label>
+                <input
+                  type="password"
+                  autoComplete="current-password"
+                  placeholder="Enter password"
+                  value={ownerPassword}
+                  onChange={(e) => setOwnerPassword(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-300 rounded-xl outline-none focus:bg-white focus:border-amber-500"
+                  required
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={authLoading}
+                className="primary-action-btn w-full text-sm py-3 rounded-xl disabled:opacity-50"
+              >
+                {authLoading ? "Verifying..." : "Unlock Dashboard"}
+              </button>
+            </form>
+          </div>
+        );
       }
-      letterModal.classList.add("open");
-      spawnTrail(W * 0.5, H * 0.5, 42);
-    });
 
-    window.addEventListener("pointermove", (e) => {
-      if (!running) return;
-      clearMistNear(e.clientX, e.clientY);
-      if (Math.random() < 0.45) spawnTrail(e.clientX, e.clientY, 2);
+      const reminderDueCount = customers.filter((c) => getReminderStatus(c).due).length;
+      const inactiveCount = customers.filter((c) => {
+        const d = getDaysSince(c.lastActivityAt);
+        return d !== null && d >= INACTIVE_DAYS_LIMIT;
+      }).length;
 
-      // Agar pointer bhaagne wale button ke bahut kareeb aa jaye toh bhi tease kare
-      if (!isUnlocked) {
-        const rect = trickyBtn.getBoundingClientRect();
-        const bx = rect.left + rect.width * 0.5;
-        const by = rect.top + rect.height * 0.5;
-        const dist = Math.hypot(e.clientX - bx, e.clientY - by);
-        if (dist < 62) dodgeButton();
-      }
-    }, { passive: true });
+      const filteredCustomers = (() => {
+        let base = customers;
+        if (customerFilter === "reminder_7") {
+          base = [...customers]
+            .filter((c) => getReminderStatus(c).due)
+            .sort((a, b) => (getReminderStatus(b).daysSince || 999) - (getReminderStatus(a).daysSince || 999));
+        } else if (customerFilter === "near_complete") {
+          base = [...customers]
+            .filter((c) => c.stars > 0 && c.stars < STARS_FOR_REWARD)
+            .sort((a, b) => b.stars - a.stars);
+        } else if (customerFilter === "inactive_15") {
+          base = [...customers]
+            .filter((c) => {
+              const d = getDaysSince(c.lastActivityAt);
+              return d !== null && d >= INACTIVE_DAYS_LIMIT;
+            })
+            .sort((a, b) => getDaysSince(b.lastActivityAt) - getDaysSince(a.lastActivityAt));
+        }
 
-    window.addEventListener("pointerdown", (e) => {
-      if (!running) return;
-      clearMistNear(e.clientX, e.clientY);
-      spawnTrail(e.clientX, e.clientY, 12);
-    }, { passive: true });
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) return base;
+        return base.filter(
+          (c) =>
+            (c.name && c.name.toLowerCase().includes(q)) ||
+            (c.phone && c.phone.includes(q))
+        );
+      })();
 
-    function drawHeart(x, y, size, color, alpha) {
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-      ctx.fillStyle = color;
-      ctx.translate(x, y);
-      const s = size * 0.06;
-      ctx.beginPath();
-      ctx.moveTo(0, 4 * s);
-      ctx.bezierCurveTo(-9 * s, -4 * s, -15 * s, 5 * s, 0, 15 * s);
-      ctx.bezierCurveTo(15 * s, 5 * s, 9 * s, -4 * s, 0, 4 * s);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
+      const recordSelectableCustomers = (() => {
+        const q = recordSearch.trim().toLowerCase();
+        const sorted = [...customers].sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+        if (!q) return sorted;
+        return sorted.filter(
+          (c) =>
+            (c.name && c.name.toLowerCase().includes(q)) ||
+            (c.phone && c.phone.includes(q))
+        );
+      })();
+
+      const selectedRecordCustomer = customers.find((c) => c.phone === selectedRecordPhone) || null;
+
+      return (
+        <div className="space-y-3.5">
+          <div className="flex items-center justify-between bg-zinc-900 text-white px-3.5 py-2 rounded-xl text-xs">
+            <span>Owner Session Active (15m Lock)</span>
+            <button
+              type="button"
+              onClick={() => lockAdminSession(false)}
+              className="px-2.5 py-1 rounded-lg bg-amber-400 text-zinc-950 font-bold text-[11px]"
+            >
+              Lock
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-1.5 bg-zinc-200/80 p-1.5 rounded-xl">
+            <button
+              onClick={() => setTab("pending")}
+              className={`py-2 px-2 rounded-lg text-xs font-bold ${
+                tab === "pending" ? "bg-white text-zinc-900 shadow-xs" : "text-zinc-600"
+              }`}
+            >
+              Pending ({pendingBills.length})
+            </button>
+            <button
+              onClick={() => setTab("customers")}
+              className={`py-2 px-2 rounded-lg text-xs font-bold ${
+                tab === "customers" ? "bg-white text-zinc-900 shadow-xs" : "text-zinc-600"
+              }`}
+            >
+              Customers ({customers.length})
+            </button>
+            <button
+              onClick={() => setTab("records")}
+              className={`py-2 px-2 rounded-lg text-xs font-bold ${
+                tab === "records" ? "bg-amber-400 text-zinc-950 shadow-xs" : "text-zinc-700 bg-white/70"
+              }`}
+            >
+              Bill Records
+            </button>
+            <button
+              onClick={() => setTab("demands")}
+              className={`py-2 px-2 rounded-lg text-xs font-bold ${
+                tab === "demands" ? "bg-white text-zinc-900 shadow-xs" : "text-zinc-600"
+              }`}
+            >
+              Demands ({itemRequests.length})
+            </button>
+          </div>
+
+          {tab === "pending" && (
+            <div className="space-y-3.5">
+              {pendingBills.length === 0 ? (
+                <div className="surface-card rounded-2xl p-8 text-center">
+                  <p className="font-semibold text-zinc-700 text-sm">Koi pending bill nahi hai.</p>
+                </div>
+              ) : (
+                pendingBills.map((b) => {
+                  const selectedStars = getStarsForBill(b);
+                  return (
+                    <div key={b.id} className="surface-card rounded-2xl overflow-hidden">
+                      <div className="p-4 border-b border-zinc-100 flex justify-between items-start">
+                        <div>
+                          <h3 className="font-bold text-zinc-900 text-sm">{b.customerName}</h3>
+                          <p className="text-xs text-zinc-500">+91 {b.phone}</p>
+                          <p className="text-[11px] text-zinc-400 mt-0.5">{formatDateTime(b.createdAt)}</p>
+                        </div>
+                        <div className="text-right">
+                          <span className="bg-amber-100 text-amber-900 font-bold text-xs px-2.5 py-1 rounded-lg">
+                            #{b.billNumber}
+                          </span>
+                          {b.claimedAmount > 0 && (
+                            <p className="text-sm font-bold text-zinc-900 mt-1">₹{b.claimedAmount}</p>
+                          )}
+                        </div>
+                      </div>
+
+                      {isSafeImageDataUrl(b.imageBase64) && (
+                        <div className="bg-zinc-900 flex flex-col items-center p-2.5">
+                          <img
+                            src={b.imageBase64}
+                            loading="lazy"
+                            decoding="async"
+                            onClick={() =>
+                              setZoomData({
+                                src: b.imageBase64,
+                                title: `${b.customerName} • Invoice #${b.billNumber}`
+                              })
+                            }
+                            className="h-56 w-auto max-w-full object-contain cursor-zoom-in rounded"
+                          />
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setZoomData({
+                                src: b.imageBase64,
+                                title: `${b.customerName} • Invoice #${b.billNumber}`
+                              })
+                            }
+                            className="mt-2 px-3 py-1.5 rounded-lg bg-zinc-800 text-white text-xs font-semibold"
+                          >
+                            Zoom Photo
+                          </button>
+                        </div>
+                      )}
+
+                      <div className="px-3.5 py-3 bg-zinc-50 border-t border-zinc-100 flex items-center justify-between gap-2">
+                        <div>
+                          <p className="text-xs font-bold text-zinc-800">Stars</p>
+                          <p className="text-[11px] text-zinc-500">₹1000 = 1★ (Excl. Rice)</p>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          {[1, 2, 3].map((num) => (
+                            <button
+                              key={num}
+                              type="button"
+                              onClick={() => setStarInputs({ ...starInputs, [b.id]: num })}
+                              className={`px-2.5 py-2 rounded-lg text-xs font-bold border ${
+                                selectedStars === num
+                                  ? "bg-amber-400 border-amber-500 text-zinc-950"
+                                  : "bg-white border-zinc-300 text-zinc-700"
+                              }`}
+                            >
+                              {num}★
+                            </button>
+                          ))}
+                          <input
+                            type="number"
+                            min="1"
+                            max="20"
+                            value={selectedStars}
+                            onChange={(e) => setStarInputs({ ...starInputs, [b.id]: e.target.value })}
+                            className="w-12 text-center py-1.5 border border-zinc-300 rounded-lg font-bold bg-white"
+                            title="Custom Stars"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="p-3 grid grid-cols-2 gap-2.5 bg-white border-t border-zinc-100">
+                        <button
+                          onClick={() => handleReject(b)}
+                          className="py-2.5 rounded-xl border border-red-200 bg-red-50/50 text-red-700 font-bold text-xs"
+                        >
+                          Reject
+                        </button>
+                        <button
+                          onClick={() => handleApprove(b)}
+                          className="primary-action-btn py-2.5 rounded-xl text-xs"
+                        >
+                          Approve (+{selectedStars}★)
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          )}
+
+          {tab === "customers" && (
+            <div className="space-y-3">
+              <div className="relative">
+                <input
+                  type="text"
+                  maxLength={40}
+                  placeholder="Naam ya mobile number se search karein..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-3.5 pr-9 py-2.5 bg-white border border-zinc-300 rounded-xl font-medium outline-none focus:border-amber-500"
+                />
+                {searchQuery && (
+                  <button
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs font-bold p-1"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-1.5 bg-white p-2 rounded-xl border border-zinc-200">
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    onClick={() => setCustomerFilter("all")}
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-bold ${
+                      customerFilter === "all"
+                        ? "bg-zinc-900 text-white"
+                        : "bg-zinc-100 text-zinc-700"
+                    }`}
+                  >
+                    All ({customers.length})
+                  </button>
+                  <button
+                    onClick={() => setCustomerFilter("reminder_7")}
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-bold ${
+                      customerFilter === "reminder_7"
+                        ? "bg-amber-500 text-zinc-950"
+                        : "bg-amber-50 text-amber-900 border border-amber-200"
+                    }`}
+                  >
+                    7d ({reminderDueCount})
+                  </button>
+                  <button
+                    onClick={() => setCustomerFilter("near_complete")}
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-bold ${
+                      customerFilter === "near_complete"
+                        ? "bg-amber-500 text-zinc-950"
+                        : "bg-amber-50 text-amber-900 border border-amber-200"
+                    }`}
+                  >
+                    Near 5★
+                  </button>
+                  <button
+                    onClick={() => setCustomerFilter("inactive_15")}
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-bold ${
+                      customerFilter === "inactive_15"
+                        ? "bg-red-700 text-white"
+                        : "bg-red-50 text-red-800 border border-red-200"
+                    }`}
+                  >
+                    15d+ ({inactiveCount})
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setCleanupMode((m) => !m)}
+                  className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border ${
+                    cleanupMode
+                      ? "bg-red-600 text-white border-red-700"
+                      : "bg-zinc-50 text-zinc-600 border-zinc-200"
+                  }`}
+                  title="Test/fake accounts hatane ke liye Cleanup Mode on karein"
+                >
+                  {cleanupMode ? "Cleanup: ON" : "Cleanup: OFF"}
+                </button>
+              </div>
+
+              {cleanupMode && (
+                <div className="bg-red-50 border border-red-200 text-red-900 rounded-xl px-3.5 py-2.5 text-xs">
+                  <strong>Cleanup Mode ON:</strong> Delete dabane par customer aur unke sabhi bills hat jayenge. Kaam ke baad ise OFF kar dein.
+                </div>
+              )}
+
+              {filteredCustomers.length === 0 ? (
+                <div className="surface-card rounded-2xl p-6 text-center text-xs text-zinc-500">
+                  Koi customer nahi mila.
+                </div>
+              ) : (
+                filteredCustomers.map((c) => {
+                  const daysInactive = getDaysSince(c.lastActivityAt);
+                  const daysLeft = daysInactive !== null ? Math.max(0, INACTIVE_DAYS_LIMIT - daysInactive) : null;
+                  const remStatus = getReminderStatus(c);
+                  const starsRemaining = Math.max(0, STARS_FOR_REWARD - (c.stars || 0));
+
+                  const baseWaMsg =
+                    starsRemaining === 0
+                      ? `Namaste ${c.name} ji! ${STORE_NAME} par aapke ${c.stars}/${STARS_FOR_REWARD} Stars poore ho chuke hain! Apna special Offer/Gift claim karne ke liye jald hi store par aayein.`
+                      : starsRemaining === 1
+                      ? `Namaste ${c.name} ji! ${STORE_NAME} par aapke ${c.stars}/${STARS_FOR_REWARD} Stars ho gaye hain—Free Gift & Offer unlock karne ke liye sirf 1 Star aur baaki hai! Is hafte ₹1000+ ki shopping par apna card complete karein.`
+                      : daysInactive !== null && daysInactive >= INACTIVE_DAYS_LIMIT
+                      ? `Namaste ${c.name} ji! ${STORE_NAME} par aapke ${c.stars}/${STARS_FOR_REWARD} Stars hain. Aapko store aaye ${daysInactive} din ho gaye hain—is hafte ₹1000+ ki shopping par agla Star jodein!`
+                      : `Namaste ${c.name} ji! ${STORE_NAME} mein aapke ${c.stars}/${STARS_FOR_REWARD} Stars hain. Is hafte ₹1000+ ki shopping par agla Star jodein!`;
+
+                  const waMsg = `${baseWaMsg}\n\nTo view: ${SITE_URL}`;
+
+                  return (
+                    <div key={c.phone} className="surface-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="flex items-center flex-wrap gap-1.5">
+                          <p className="font-bold text-sm text-zinc-900 truncate">{c.name}</p>
+                          <span className="text-xs bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded-full">
+                            {c.stars}/{STARS_FOR_REWARD} ★
+                          </span>
+                          {remStatus.due ? (
+                            <span className="text-[10px] bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded-full">
+                              Rem Due
+                            </span>
+                          ) : (
+                            <span className="text-[10px] bg-zinc-100 text-zinc-600 px-2 py-0.5 rounded-full">
+                              Next: {remStatus.nextInDays}d
+                            </span>
+                          )}
+                          {daysInactive !== null && (
+                            daysInactive >= INACTIVE_DAYS_LIMIT ? (
+                              <span className="text-[10px] bg-red-100 text-red-800 font-bold px-2 py-0.5 rounded-full">
+                                {daysInactive}d inactive
+                              </span>
+                            ) : (
+                              <span className="text-[10px] bg-zinc-100 text-zinc-600 px-2 py-0.5 rounded-full">
+                                {daysLeft}d left
+                              </span>
+                            )
+                          )}
+                        </div>
+                        <p className="text-xs text-zinc-500 mt-1">
+                          {c.phone} • Bills: {c.totalApprovedBills || 0} • Gifts: {c.rewardsEarned || 0}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-1 shrink-0">
+                        {!cleanupMode ? (
+                          <>
+                            {c.stars >= STARS_FOR_REWARD && (
+                              <button
+                                onClick={() => handleRedeem(c)}
+                                className="bg-amber-500 text-zinc-950 text-[11px] font-bold px-2.5 py-2 rounded-lg"
+                              >
+                                Redeem
+                              </button>
+                            )}
+                            <button
+                              onClick={() => handleOpenCustomerRecords(c.phone)}
+                              className="px-2 py-2 rounded-lg bg-zinc-100 text-zinc-700 border border-zinc-200 text-xs font-bold"
+                              title="Bills"
+                            >
+                              Bills
+                            </button>
+                            <button
+                              onClick={() => handleDirectAddStar(c)}
+                              className="px-2 py-2 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold"
+                              title="Add 1 Star"
+                            >
+                              +1★
+                            </button>
+                            <button
+                              onClick={() => handleSendReminder(c, waMsg)}
+                              className={`px-2.5 py-2 rounded-lg text-xs font-bold border ${
+                                remStatus.due
+                                  ? "bg-zinc-900 text-white border-zinc-900"
+                                  : "bg-zinc-100 text-zinc-800 border-zinc-200"
+                              }`}
+                              title="WhatsApp"
+                            >
+                              WA
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={deletingPhone === c.phone}
+                            onClick={() => handleDeleteCustomer(c)}
+                            className="px-3 py-2 rounded-lg bg-red-600 active:bg-red-700 disabled:opacity-50 text-white text-xs font-bold"
+                          >
+                            {deletingPhone === c.phone ? "..." : "Delete"}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          )}
+
+          {tab === "records" && (
+            <div className="space-y-3">
+              <div className="surface-card rounded-2xl p-4 space-y-3">
+                <div>
+                  <h3 className="font-bold text-sm text-zinc-900">
+                    Customer Bill Records
+                  </h3>
+                  <p className="text-xs text-zinc-500">
+                    Customer select karke date-wise bills aur photos dekhein
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <input
+                    type="text"
+                    maxLength={40}
+                    placeholder="Naam ya mobile number se filter karein..."
+                    value={recordSearch}
+                    onChange={(e) => setRecordSearch(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-300 rounded-xl font-medium outline-none focus:bg-white focus:border-amber-500"
+                  />
+
+                  <select
+                    value={selectedRecordPhone}
+                    onChange={(e) => setSelectedRecordPhone(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-white border border-zinc-300 rounded-xl font-semibold text-zinc-900 outline-none focus:border-amber-500"
+                  >
+                    <option value="">Customer Select Karein ({recordSelectableCustomers.length})</option>
+                    {recordSelectableCustomers.map((c) => (
+                      <option key={c.phone} value={c.phone}>
+                        {c.name} (+91 {c.phone}) — {c.stars}/{STARS_FOR_REWARD} ★
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {!selectedRecordPhone && recordSelectableCustomers.length > 0 && (
+                  <div className="pt-1">
+                    <p className="text-[11px] font-semibold text-zinc-400 mb-1.5">Quick select:</p>
+                    <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto">
+                      {recordSelectableCustomers.slice(0, 15).map((c) => (
+                        <button
+                          key={c.phone}
+                          type="button"
+                          onClick={() => setSelectedRecordPhone(c.phone)}
+                          className="px-2.5 py-1.5 rounded-lg bg-zinc-100 text-zinc-800 border border-zinc-200 text-xs font-medium"
+                        >
+                          {c.name} ({c.phone.slice(-4)})
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {selectedRecordCustomer && (
+                <div className="space-y-3">
+                  <div className="sunset-card rounded-2xl p-4 flex items-center justify-between">
+                    <div>
+                      <p className="text-[11px] text-amber-900 font-bold">Selected Customer</p>
+                      <h4 className="font-bold text-base text-zinc-900">{selectedRecordCustomer.name}</h4>
+                      <p className="text-xs text-zinc-700 font-medium">
+                        +91 {selectedRecordCustomer.phone} • {selectedRecordCustomer.stars}/{STARS_FOR_REWARD} ★
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedRecordPhone("")}
+                      className="px-3 py-2 rounded-lg bg-white/85 text-xs font-bold text-zinc-800 border border-amber-300"
+                    >
+                      Clear
+                    </button>
+                  </div>
+
+                  {loadingRecords ? (
+                    <div className="surface-card rounded-2xl p-6 text-center text-xs text-zinc-500">
+                      Bills load ho rahe hain...
+                    </div>
+                  ) : customerRecordBills.length === 0 ? (
+                    <div className="surface-card rounded-2xl p-6 text-center text-xs text-zinc-500">
+                      Is customer ka koi bill record nahi mila.
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      {customerRecordBills.map((b) => {
+                        const awarded = b.starsAwarded || 1;
+                        return (
+                          <div key={b.id} className="surface-card rounded-2xl overflow-hidden">
+                            <div className="p-3.5 flex items-start justify-between gap-2 border-b border-zinc-100">
+                              <div>
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <span className="bg-zinc-900 text-white text-xs font-bold px-2.5 py-0.5 rounded-md">
+                                    #{b.billNumber}
+                                  </span>
+                                  {b.claimedAmount > 0 && (
+                                    <span className="text-xs font-bold text-zinc-900">
+                                      ₹{b.claimedAmount}
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-xs text-zinc-600 mt-1">
+                                  {formatDateTime(b.createdAt)}
+                                </p>
+                                {b.status === "rejected" && b.rejectReason && (
+                                  <p className="text-[11px] text-red-600 mt-0.5">Reason: {b.rejectReason}</p>
+                                )}
+                              </div>
+
+                              <span
+                                className={`text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 ${
+                                  b.status === "pending"
+                                    ? "bg-amber-100 text-amber-900"
+                                    : b.status === "approved"
+                                    ? "bg-amber-400 text-zinc-950"
+                                    : "bg-red-100 text-red-800"
+                                }`}
+                              >
+                                {b.status === "pending"
+                                  ? "Pending"
+                                  : b.status === "approved"
+                                  ? `+${awarded} ${awarded > 1 ? "Stars" : "Star"}`
+                                  : "Rejected"}
+                              </span>
+                            </div>
+
+                            {isSafeImageDataUrl(b.imageBase64) ? (
+                              <div className="bg-zinc-900 p-2.5 flex flex-col items-center">
+                                <img
+                                  src={b.imageBase64}
+                                  loading="lazy"
+                                  decoding="async"
+                                  onClick={() =>
+                                    setZoomData({
+                                      src: b.imageBase64,
+                                      title: `${selectedRecordCustomer.name} • Invoice #${b.billNumber} (${formatDateTime(b.createdAt)})`
+                                    })
+                                  }
+                                  alt={`Invoice ${b.billNumber}`}
+                                  className="h-56 w-auto max-w-full object-contain rounded cursor-zoom-in"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setZoomData({
+                                      src: b.imageBase64,
+                                      title: `${selectedRecordCustomer.name} • Invoice #${b.billNumber} (${formatDateTime(b.createdAt)})`
+                                    })
+                                  }
+                                  className="mt-2 px-3.5 py-1.5 rounded-lg bg-amber-400 text-zinc-950 text-xs font-bold"
+                                >
+                                  Zoom Photo
+                                </button>
+                              </div>
+                            ) : (
+                              <div className="p-3 text-center text-xs text-zinc-400 bg-zinc-50">
+                                Photo available nahi hai
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {tab === "demands" && (
+            <div className="space-y-2.5">
+              {itemRequests.length === 0 ? (
+                <div className="surface-card rounded-2xl p-8 text-center text-xs text-zinc-500">
+                  Koi item demand pending nahi hai.
+                </div>
+              ) : (
+                itemRequests.map((req) => (
+                  <div key={req.id} className="surface-card rounded-2xl p-4 flex items-center justify-between gap-2">
+                    <div>
+                      <p className="font-bold text-sm text-zinc-900">{req.itemName}</p>
+                      <p className="text-xs text-zinc-500 mt-0.5">
+                        {req.customerName} • +91 {req.phone}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        onClick={() => handleNotifyAndCloseDemand(req)}
+                        className="px-3 py-2 rounded-lg bg-amber-400 text-zinc-950 text-xs font-bold"
+                      >
+                        WhatsApp
+                      </button>
+                      <button
+                        onClick={() => handleDeleteDemand(req.id)}
+                        className="px-2.5 py-2 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-bold"
+                        title="Done"
+                      >
+                        Done
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+
+          {zoomData && (
+            <BillZoomModal
+              src={zoomData.src}
+              title={zoomData.title}
+              onClose={() => setZoomData(null)}
+            />
+          )}
+        </div>
+      );
     }
 
-    function drawRoundedPhoto(image, x, y, w, h, radius) {
-      const r = Math.min(radius, w / 2, h / 2);
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-      ctx.clip();
-      ctx.drawImage(image, x, y, w, h);
-      ctx.restore();
-    }
-
-    function drawFrame(now) {
-      requestAnimationFrame(drawFrame);
-      if (!running) return;
-
-      const t = (now - startTime) / 1000;
-      const cx = W * 0.5;
-      const cy = H * 0.5;
-
-      const bgGrad = ctx.createRadialGradient(cx, cy, 18, cx, cy, Math.max(W, H) * 0.68);
-      bgGrad.addColorStop(0, CONFIG.bgCenterColor);
-      bgGrad.addColorStop(1, CONFIG.bgEdgeColor);
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, W, H);
-
-      for (let i = 0; i < floatingHearts.length; i++) {
-        const hrt = floatingHearts[i];
-        hrt.y -= hrt.vy;
-        hrt.x += Math.sin(t * hrt.swaySpeed + hrt.sway) * 0.45;
-        if (hrt.y < -25) {
-          hrt.y = H + 25;
-          hrt.x = Math.random() * W;
-        }
-        const col = hrt.warm ? "rgba(251, 191, 36, 0.9)" : "rgba(251, 113, 133, 0.85)";
-        drawHeart(hrt.x, hrt.y, hrt.size, col, hrt.alpha);
-      }
-
-      if (img.complete && img.naturalWidth) {
-        const progress = Math.min(1, t / Math.max(0.2, CONFIG.revealDuration));
-        const ease = 1 - Math.pow(1 - progress, 3);
-
-        const isPortrait = H > W;
-        const maxW = W * (isPortrait ? 0.84 : 0.44);
-        const maxH = H * (isPortrait ? 0.58 : 0.66);
-        const ratio = img.naturalWidth / img.naturalHeight;
-
-        let drawW = maxW;
-        let drawH = drawW / ratio;
-        if (drawH > maxH) {
-          drawH = maxH;
-          drawW = drawH * ratio;
-        }
-
-        const floatY = progress >= 1 ? Math.sin(t * 1.8) * 4 : 0;
-        const scale = 0.9 + 0.1 * ease;
-        const w = drawW * scale;
-        const h = drawH * scale;
-        const x = cx - w * 0.5;
-        const y = cy - h * 0.5 - (isPortrait ? 8 : 0) + floatY;
-        photoBox = { x, y, w, h };
-
-        ctx.save();
-        ctx.globalAlpha = ease;
-        ctx.shadowColor = "rgba(245, 158, 11, 0.34)";
-        ctx.shadowBlur = 34;
-        drawRoundedPhoto(img, x, y, w, h, CONFIG.photoRadius);
-        ctx.restore();
-
-        // Playful golden shimmer spots that clear as she touches/drags
-        for (let i = 0; i < mistSpots.length; i++) {
-          const ms = mistSpots[i];
-          if (ms.cleared) continue;
-          const sx = x + ms.rx * w;
-          const sy = y + ms.ry * h;
-          const g = ctx.createRadialGradient(sx, sy, 2, sx, sy, ms.rad);
-          g.addColorStop(0, "rgba(253, 224, 71, 0.34)");
-          g.addColorStop(1, "rgba(253, 224, 71, 0)");
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(sx, sy, ms.rad, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.save();
-        ctx.globalAlpha = ease * 0.62;
-        ctx.strokeStyle = "rgba(253, 224, 71, 0.65)";
-        ctx.lineWidth = 1.5;
-        const r = Math.min(CONFIG.photoRadius, w / 2, h / 2);
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      for (let i = trailParticles.length - 1; i >= 0; i--) {
-        const pt = trailParticles[i];
-        pt.x += pt.vx;
-        pt.y += pt.vy;
-        pt.vy += 0.05;
-        pt.alpha -= pt.decay;
-        if (pt.alpha <= 0) {
-          trailParticles.splice(i, 1);
-        } else {
-          ctx.fillStyle = `rgba(253, 224, 71, ${pt.alpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-    }
-    requestAnimationFrame(drawFrame);
-
-    document.getElementById("play-btn").addEventListener("click", () => {
-      initMistAndHearts();
-      dodgeCount = 0;
-      isUnlocked = false;
-      trickyBtn.classList.remove("unlocked");
-      trickyBtn.textContent = "💌 Unlock Secret Note";
-      trickyBtn.style.left = "50%";
-      trickyBtn.style.top = "auto";
-      trickyBtn.style.bottom = "max(76px, calc(env(safe-area-inset-bottom) + 54px))";
-      trickyBtn.style.transform = "translateX(-50%)";
-      teaseText.textContent = CONFIG.initialTease;
-      updateAttemptUI();
-
-      startGate.style.display = "none";
-      controls.style.display = "flex";
-      startTime = performance.now();
-      running = true;
-      spawnTrail(W * 0.5, H * 0.5, 45);
-      song.currentTime = 0;
-      song.play().catch(() => {});
-    });
-
-    document.getElementById("close-letter-btn").addEventListener("click", () => {
-      letterModal.classList.remove("open");
-    });
-
-    document.getElementById("replay-btn").addEventListener("click", () => {
-      letterModal.classList.remove("open");
-      initMistAndHearts();
-      dodgeCount = 0;
-      isUnlocked = false;
-      trickyBtn.classList.remove("unlocked");
-      trickyBtn.textContent = "💌 Unlock Secret Note";
-      trickyBtn.style.left = "50%";
-      trickyBtn.style.top = "auto";
-      trickyBtn.style.bottom = "max(76px, calc(env(safe-area-inset-bottom) + 54px))";
-      trickyBtn.style.transform = "translateX(-50%)";
-      teaseText.textContent = CONFIG.initialTease;
-      updateAttemptUI();
-      startTime = performance.now();
-      song.currentTime = 0;
-      song.play().catch(() => {});
-    });
-
-    document.getElementById("audio-btn").addEventListener("click", (e) => {
-      song.muted = !song.muted;
-      e.target.textContent = song.muted ? "🔇 Muted" : "🔊 Sound";
-    });
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
   </script>
 </body>
 </html>
