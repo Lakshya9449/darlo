@@ -2,639 +2,769 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#070403" />
-  <title>Dilruba Dilnasheen ✨</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Good Morning, My Addiction 🔥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --rose: #ff2464;
+      --crimson: #b80d48;
+      --blush: #ff94b8;
+      --gold: #ffd49e;
+      --glass: rgba(34, 6, 20, 0.45);
+      --border: rgba(255, 130, 175, 0.32);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(160, 12, 65, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(255, 45, 105, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 50% 45%, #2a0416 0%, #0d0107 62%, #030002 100%);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
       user-select: none;
     }
-    html, body {
-      width: 100%;
-      height: 100%;
-      background: #070403;
-      overflow: hidden;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #fff;
+
+    /* Ambient floating aurora blobs */
+    .aurora {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+      animation: driftAurora 12s ease-in-out infinite alternate;
     }
+    .aurora.one {
+      width: 380px;
+      height: 380px;
+      background: #ff1e62;
+      top: -80px;
+      left: -60px;
+    }
+    .aurora.two {
+      width: 420px;
+      height: 420px;
+      background: #8a0838;
+      bottom: -100px;
+      right: -80px;
+      animation-delay: -5s;
+    }
+
     canvas {
-      display: block;
-      width: 100vw;
-      height: 100dvh;
-      touch-action: none;
-    }
-    #start-gate {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(72, 26, 16, 0.95), rgba(5, 3, 2, 0.99));
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* Vignette overlay for cinematic depth */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 48%, rgba(2, 0, 2, 0.78) 100%);
+    }
+
+    .ui-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 18px 28px;
+    }
+
+    /* Top luxury glass header */
+    .top-bar {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: auto;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(255, 65, 120, 0.14);
+    }
+
+    .status-tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--blush);
+      font-weight: 500;
+    }
+
+    /* Animated audio equalizer bars */
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+    .eq-bars span {
+      width: 3px;
+      background: linear-gradient(to top, var(--rose), var(--gold));
+      border-radius: 3px;
+      animation: eqDance 0.9s ease-in-out infinite;
+    }
+    .eq-bars span:nth-child(1) { height: 6px; animation-delay: 0.0s; }
+    .eq-bars span:nth-child(2) { height: 14px; animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { height: 9px; animation-delay: 0.4s; }
+    .eq-bars span:nth-child(4) { height: 12px; animation-delay: 0.15s; }
+
+    .pill-btn {
+      background: linear-gradient(135deg, rgba(255, 36, 100, 0.28), rgba(255, 120, 165, 0.18));
+      border: 1px solid rgba(255, 160, 195, 0.45);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 0 18px rgba(255, 36, 100, 0.25);
+    }
+    .pill-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 26px rgba(255, 36, 100, 0.55);
+    }
+
+    /* Center romantic typography */
+    .center-title {
+      text-align: center;
+      max-width: 560px;
+      padding: 16px 22px;
+      border-radius: 28px;
+      background: radial-gradient(ellipse at center, rgba(35, 5, 20, 0.32) 0%, transparent 72%);
+      animation: floatTitle 4.5s ease-in-out infinite;
+    }
+
+    .kicker {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(16px, 3vw, 20px);
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 2px;
+      text-shadow: 0 0 14px rgba(255, 205, 140, 0.55);
+    }
+
+    .script-heading {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(52px, 10.5vw, 88px);
+      line-height: 1.05;
+      background: linear-gradient(180deg, #ffffff 15%, #ffb6cf 65%, #ff4782 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 22px rgba(255, 40, 100, 0.78));
+    }
+
+    .divider-ornament {
+      margin: 8px auto 10px;
+      width: 140px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--rose), var(--gold), transparent);
+      position: relative;
+    }
+    .divider-ornament::after {
+      content: "♥";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #17030d;
+      padding: 0 8px;
+      font-size: 11px;
+      color: var(--gold);
+    }
+
+    .dynamic-phrase {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 3.6vw, 24px);
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      color: #ffe3ed;
+      text-shadow: 0 2px 16px rgba(255, 50, 110, 0.75);
+      min-height: 32px;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    /* Bottom heavy CTA deck */
+    .bottom-controls {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 28px;
-      text-align: center;
-      z-index: 50;
+      gap: 10px;
+      pointer-events: auto;
+      width: 100%;
+      max-width: 420px;
     }
-    .intro-tag {
-      font-size: 12px;
-      letter-spacing: 0.18em;
-      color: #fbbf24;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-    .intro-title {
-      font-size: clamp(22px, 5vw, 32px);
-      font-weight: 800;
-      line-height: 1.25;
-      max-width: 360px;
-      color: #fffbeb;
-    }
-    .play-btn {
-      margin-top: 8px;
-      background: linear-gradient(135deg, #fde047, #f59e0b);
-      color: #181008;
-      border: none;
-      padding: 15px 36px;
-      border-radius: 999px;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 14px 38px rgba(245, 158, 11, 0.45);
-      transition: transform 0.14s ease;
-    }
-    .play-btn:active {
-      transform: scale(0.95);
-    }
-    #top-banner {
-      position: fixed;
-      top: max(18px, env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(92vw, 480px);
-      text-align: center;
-      z-index: 20;
-      pointer-events: none;
-    }
-    #tease-text {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #fef3c7;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
-      min-height: 22px;
-    }
-    #attempt-pill {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      font-size: 11px;
-      font-weight: 700;
-      color: #fde68a;
-    }
-    #tricky-btn {
-      position: fixed;
-      left: 50%;
-      bottom: max(76px, calc(env(safe-area-inset-bottom) + 54px));
-      transform: translateX(-50%);
-      background: linear-gradient(135deg, #fde047, #f59e0b);
-      color: #181008;
-      border: none;
-      padding: 13px 26px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.42);
-      z-index: 30;
-      transition: left 0.16s ease, top 0.16s ease, bottom 0.16s ease, transform 0.12s ease;
-      white-space: nowrap;
-    }
-    #tricky-btn.unlocked {
-      background: linear-gradient(135deg, #fb7185, #f43f5e);
+
+    .note-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #d90b4c 0%, #ff2e6d 50%, #ff759f 100%);
+      border: 1px solid rgba(255, 212, 158, 0.5);
       color: #fff;
-      box-shadow: 0 12px 32px rgba(244, 63, 94, 0.45);
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      box-shadow:
+        0 10px 35px rgba(255, 24, 92, 0.55),
+        inset 0 1px 12px rgba(255, 255, 255, 0.35);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      overflow: hidden;
     }
-    #letter-modal {
+
+    .note-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-25deg);
+      animation: shineSweep 3.5s infinite;
+    }
+
+    .note-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 42px rgba(255, 24, 92, 0.78);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: rgba(255, 212, 185, 0.65);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Luxury Velvet Love Letter Modal */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(9px);
-      -webkit-backdrop-filter: blur(9px);
-      display: none;
+      background: rgba(4, 0, 3, 0.82);
+      backdrop-filter: blur(16px);
+      z-index: 10;
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 22px;
-      z-index: 45;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
     }
-    #letter-modal.open {
-      display: flex;
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
     }
+
     .letter-card {
-      width: min(92vw, 380px);
-      background: linear-gradient(160deg, #fffbeb, #fde68a);
-      color: #1f130a;
-      border-radius: 24px;
-      padding: 24px 22px 20px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      width: 100%;
+      max-width: 440px;
+      background:
+        radial-gradient(circle at top right, rgba(255, 45, 105, 0.22), transparent 55%),
+        linear-gradient(165deg, rgba(46, 7, 25, 0.98) 0%, rgba(14, 2, 9, 0.99) 100%);
+      border: 1px solid rgba(255, 212, 158, 0.38);
+      border-radius: 28px;
+      padding: 34px 26px 28px;
       text-align: center;
-      animation: popIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+      position: relative;
+      box-shadow:
+        0 25px 80px rgba(255, 20, 85, 0.42),
+        inset 0 0 30px rgba(255, 55, 115, 0.15);
+      transform: translateY(24px) scale(0.94);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.86) translateY(14px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+
+    .modal-backdrop.open .letter-card {
+      transform: translateY(0) scale(1);
     }
-    .letter-title {
+
+    .wax-seal {
+      width: 54px;
+      height: 54px;
+      margin: -56px auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff4d82, #9e0636);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 8px 25px rgba(255, 25, 90, 0.65);
+    }
+
+    .letter-card h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 44px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      text-shadow: 0 0 20px rgba(255, 190, 120, 0.45);
+    }
+
+    .letter-card p {
+      font-family: 'Cormorant Garamond', serif;
       font-size: 19px;
-      font-weight: 800;
-      margin-bottom: 10px;
-      color: #78350f;
+      line-height: 1.72;
+      color: #fff0f5;
+      margin-bottom: 24px;
     }
-    .letter-body {
-      font-size: 14.5px;
-      line-height: 1.62;
-      color: #29170b;
-      margin-bottom: 18px;
-      white-space: pre-line;
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
     }
-    .close-letter-btn {
-      background: #1f130a;
-      color: #fde68a;
-      border: none;
-      padding: 10px 24px;
+
+    .kiss-btn {
+      background: linear-gradient(135deg, #ff1e60, #ff6b98);
+      border: 1px solid rgba(255, 212, 158, 0.45);
+      color: #fff;
+      padding: 10px 22px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
+      box-shadow: 0 6px 22px rgba(255, 30, 96, 0.5);
     }
-    #controls {
-      position: fixed;
-      bottom: max(16px, env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      display: none;
-      gap: 8px;
-      z-index: 25;
-    }
-    .ctrl-btn {
-      background: rgba(22, 14, 9, 0.84);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(251, 191, 36, 0.42);
-      color: #fde68a;
-      padding: 8px 14px;
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 160, 195, 0.3);
+      color: #ffd6e2;
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13px;
       cursor: pointer;
-      white-space: nowrap;
     }
-    .ctrl-btn:active {
-      transform: scale(0.95);
+
+    @keyframes floatTitle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes driftAurora {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, 35px) scale(1.15); }
+    }
+    @keyframes eqDance {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1.1); }
+    }
+    @keyframes shineSweep {
+      0% { left: -100%; }
+      45%, 100% { left: 160%; }
     }
   </style>
 </head>
 <body>
-  <div id="start-gate">
-    <div class="intro-tag">Dilruba Dilnasheen</div>
-    <div id="intro-title" class="intro-title">Kya tumhara secret message khul payega? 👀</div>
-    <button id="play-btn" class="play-btn">▶ Start Surprise</button>
-  </div>
 
-  <div id="top-banner">
-    <div id="tease-text"></div>
-    <div id="attempt-pill">Tries: 0 / 4</div>
-  </div>
-
+  <div class="aurora one"></div>
+  <div class="aurora two"></div>
   <canvas id="scene"></canvas>
+  <div class="vignette"></div>
 
-  <button id="tricky-btn">💌 Unlock Secret Note</button>
+  <div class="ui-layer">
+    <div class="top-bar">
+      <div class="status-tag">
+        <div class="eq-bars">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <span>Late Night Vibe • Yours Only</span>
+      </div>
+      <button class="pill-btn" id="burstBtn">🔥 Heat Wave</button>
+    </div>
 
-  <div id="letter-modal">
-    <div class="letter-card">
-      <div id="letter-heading" class="letter-title">Aakhir Pakad Hi Liya! ❤️</div>
-      <div id="letter-text" class="letter-body"></div>
-      <button id="close-letter-btn" class="close-letter-btn">Back to Screen</button>
+    <div class="center-title">
+      <div class="kicker">For the one who owns my nights & mornings</div>
+      <div class="script-heading">Good Morning, Trouble</div>
+      <div class="divider-ornament"></div>
+      <div class="dynamic-phrase" id="phraseText">Subah aankh khulte hi sabse pehle mera khayal aaye</div>
+    </div>
+
+    <div class="bottom-controls">
+      <button class="note-btn" id="openNoteBtn">💋 Unseal Your Morning Secret</button>
+      <div class="hint">Touch anywhere to ignite sparks</div>
     </div>
   </div>
 
-  <div id="controls">
-    <button id="replay-btn" class="ctrl-btn">↺ Replay</button>
-    <button id="audio-btn" class="ctrl-btn">🔊 Sound</button>
+  <!-- Velvet Morning Tease Modal -->
+  <div class="modal-backdrop" id="noteModal">
+    <div class="letter-card">
+      <div class="wax-seal">💋</div>
+      <h2>Morning Temptation...</h2>
+      <p id="letterBody">
+        Puri raat tumhari aahat, tumhari muskaan aur tumhe paas mehsoos karne ki
+        bechaini chalti rahi. Ab subah hotay hi bas ek hi khwahish hai — tum
+        saamne hoti toh aaj tumhe khud se ek pal bhi door na jaane deta.
+      </p>
+      <div class="modal-actions">
+        <button class="kiss-btn" id="sendKissBtn">💋 Send Kiss Back</button>
+        <button class="close-btn" id="closeNoteBtn">Close</button>
+      </div>
+    </div>
   </div>
 
-  <audio id="song" preload="auto" loop></audio>
+  <!-- Auto-looping song in the same folder -->
+  <audio id="bgMusic" src="my_song.mp3" autoplay loop playsinline preload="auto"></audio>
 
   <script>
-    // =========================================================================
-    // EDITABLE SETTINGS (Yahan apni lines aur settings aaraam se badal sakte hain)
-    // =========================================================================
-    const CONFIG = {
-      photoSrc: "./photo.jpeg",
-      songSrc: "./Dilruba Dilnasheen.mp3",
-      introTitle: "Kya tumhara secret message khul payega? 👀",
-      initialTease: "Finger ghumakar glow saaf karo aur neeche wala button dabao ✨",
-      teaseMessages: [
-        "Arre! Itni jaldi kya hai? 😉",
-        "Thoda aur piche reh gaye... phir try karo! 😂",
-        "Pakad ke dikhao toh jaane! ✨",
-        "Ek baar aur... bas ab khulne hi wala hai! 🥺"
-      ],
-      unlockedLabel: "💌 Ab Padh Lo Apna Surprise!",
-      unlockAfterTries: 4,
-      letterHeading: "Aakhir Pakad Hi Liya! ❤️",
-      letterMessage:
-        "Thoda pareshan kiya na? 😄\n\nSach yeh hai ki tumhari muskaan hi mera sabse bada surprise hai.\nBas aise hi khush rehna hamesha.",
-      revealDuration: 2.0,
-      heartCount: 42,
-      bgCenterColor: "#2b160c",
-      bgEdgeColor: "#060403",
-      photoRadius: 22
-    };
+    const canvas = document.getElementById('scene');
+    const ctx = canvas.getContext('2d');
 
-    const canvas = document.getElementById("scene");
-    const ctx = canvas.getContext("2d");
-    const song = document.getElementById("song");
-    const startGate = document.getElementById("start-gate");
-    const introTitle = document.getElementById("intro-title");
-    const teaseText = document.getElementById("tease-text");
-    const attemptPill = document.getElementById("attempt-pill");
-    const trickyBtn = document.getElementById("tricky-btn");
-    const controls = document.getElementById("controls");
-    const letterModal = document.getElementById("letter-modal");
-    const letterHeading = document.getElementById("letter-heading");
-    const letterText = document.getElementById("letter-text");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
 
-    introTitle.textContent = CONFIG.introTitle;
-    teaseText.textContent = CONFIG.initialTease;
-    letterHeading.textContent = CONFIG.letterHeading;
-    letterText.textContent = CONFIG.letterMessage;
-
-    song.src = CONFIG.songSrc;
-    song.load();
-
-    let W = (canvas.width = window.innerWidth);
-    let H = (canvas.height = window.innerHeight);
-
-    let floatingHearts = [];
-    let trailParticles = [];
-    let mistSpots = [];
-    let startTime = 0;
-    let running = false;
-    let dodgeCount = 0;
-    let isUnlocked = false;
-    let lastDodgeAt = 0;
-
-    let photoBox = { x: 0, y: 0, w: 0, h: 0 };
-
-    const img = new Image();
-    img.src = CONFIG.photoSrc;
-
-    function updateAttemptUI() {
-      const shown = Math.min(dodgeCount, CONFIG.unlockAfterTries);
-      attemptPill.textContent = isUnlocked
-        ? "Unlocked! Tap button to read ✨"
-        : `Tries: ${shown} / ${CONFIG.unlockAfterTries}`;
-    }
-
-    function initMistAndHearts() {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = window.innerHeight;
-      floatingHearts = Array.from({ length: CONFIG.heartCount }, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        size: 8 + Math.random() * 11,
-        vy: 0.45 + Math.random() * 0.85,
-        sway: Math.random() * Math.PI * 2,
-        swaySpeed: 0.8 + Math.random() * 1.4,
-        alpha: 0.18 + Math.random() * 0.42,
-        warm: Math.random() < 0.65
-      }));
-
-      mistSpots = Array.from({ length: 14 }, (_, idx) => ({
-        rx: 0.18 + ((idx * 37) % 64) / 100,
-        ry: 0.16 + ((idx * 53) % 66) / 100,
-        rad: 44 + (idx % 4) * 14,
-        cleared: false
-      }));
-    }
-
-    initMistAndHearts();
-    updateAttemptUI();
-
-    window.addEventListener("resize", () => {
-      initMistAndHearts();
-      if (!isUnlocked) {
-        trickyBtn.style.left = "50%";
-        trickyBtn.style.top = "auto";
-        trickyBtn.style.bottom = "max(76px, calc(env(safe-area-inset-bottom) + 54px))";
-        trickyBtn.style.transform = "translateX(-50%)";
-      }
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initParticles();
     });
 
-    function spawnTrail(x, y, count = 4) {
-      for (let i = 0; i < count; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = 0.9 + Math.random() * 3.8;
-        trailParticles.push({
-          x,
-          y,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 0.8,
-          r: 2 + Math.random() * 3.5,
-          alpha: 0.95,
-          decay: 0.018 + Math.random() * 0.015
-        });
-      }
+    const phrases = [
+      "Subah aankh khulte hi sabse pehle mera khayal aaye",
+      "Raat bhar tumhari yaad ne neend chura li",
+      "Aaj tumhe dekh kar sambhalna aasan nahi hoga",
+      "Tumhari ek nazar aur saari duniya blur ho jaaye",
+      "Jitna door hoti ho, utna aur kareeb chahiye",
+      "Good morning jaan... aaj mood bigadne wala hai 🔥"
+    ];
+
+    const phraseEl = document.getElementById('phraseText');
+    let phraseIndex = 0;
+    setInterval(() => {
+      phraseEl.style.opacity = '0';
+      phraseEl.style.transform = 'translateY(8px)';
+      setTimeout(() => {
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        phraseEl.textContent = phrases[phraseIndex];
+        phraseEl.style.opacity = '1';
+        phraseEl.style.transform = 'translateY(0)';
+      }, 450);
+    }, 3200);
+
+    function heartPoint(t, scale) {
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      return { x: x * scale, y: y * scale };
     }
 
-    function clearMistNear(px, py) {
-      if (!photoBox.w || !photoBox.h) return;
-      for (let i = 0; i < mistSpots.length; i++) {
-        const ms = mistSpots[i];
-        if (ms.cleared) continue;
-        const sx = photoBox.x + ms.rx * photoBox.w;
-        const sy = photoBox.y + ms.ry * photoBox.h;
-        const dx = px - sx;
-        const dy = py - sy;
-        if (dx * dx + dy * dy < (ms.rad + 36) * (ms.rad + 36)) {
-          ms.cleared = true;
-          spawnTrail(sx, sy, 8);
-        }
-      }
-    }
-
-    function dodgeButton() {
-      if (isUnlocked) return;
-      const now = performance.now();
-      if (now - lastDodgeAt < 140) return;
-      lastDodgeAt = now;
-
-      dodgeCount++;
-      spawnTrail(
-        trickyBtn.getBoundingClientRect().left + trickyBtn.offsetWidth * 0.5,
-        trickyBtn.getBoundingClientRect().top + trickyBtn.offsetHeight * 0.5,
-        14
-      );
-
-      if (dodgeCount >= CONFIG.unlockAfterTries) {
-        isUnlocked = true;
-        trickyBtn.classList.add("unlocked");
-        trickyBtn.textContent = CONFIG.unlockedLabel;
-        trickyBtn.style.left = "50%";
-        trickyBtn.style.top = "auto";
-        trickyBtn.style.bottom = "max(76px, calc(env(safe-area-inset-bottom) + 54px))";
-        trickyBtn.style.transform = "translateX(-50%) scale(1.04)";
-        teaseText.textContent = "Chalo maan liya, ab khol lo apna surprise! ❤️";
-        updateAttemptUI();
-        return;
-      }
-
-      const msgIdx = (dodgeCount - 1) % CONFIG.teaseMessages.length;
-      teaseText.textContent = CONFIG.teaseMessages[msgIdx];
-      updateAttemptUI();
-
-      const btnW = trickyBtn.offsetWidth || 180;
-      const btnH = trickyBtn.offsetHeight || 44;
-      const padX = 20;
-      const minY = Math.max(95, H * 0.16);
-      const maxY = Math.max(minY + 40, H - btnH - 125);
-
-      const nextX = padX + Math.random() * Math.max(20, W - btnW - padX * 2);
-      const nextY = minY + Math.random() * Math.max(20, maxY - minY);
-
-      trickyBtn.style.transform = "translate(0, 0)";
-      trickyBtn.style.bottom = "auto";
-      trickyBtn.style.left = `${Math.round(nextX)}px`;
-      trickyBtn.style.top = `${Math.round(nextY)}px`;
-    }
-
-    trickyBtn.addEventListener("pointerenter", () => {
-      if (running && !isUnlocked) dodgeButton();
-    });
-
-    trickyBtn.addEventListener("click", (e) => {
-      if (!running) return;
-      if (!isUnlocked) {
-        e.preventDefault();
-        dodgeButton();
-        return;
-      }
-      letterModal.classList.add("open");
-      spawnTrail(W * 0.5, H * 0.5, 42);
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (!running) return;
-      clearMistNear(e.clientX, e.clientY);
-      if (Math.random() < 0.45) spawnTrail(e.clientX, e.clientY, 2);
-
-      // Agar pointer bhaagne wale button ke bahut kareeb aa jaye toh bhi tease kare
-      if (!isUnlocked) {
-        const rect = trickyBtn.getBoundingClientRect();
-        const bx = rect.left + rect.width * 0.5;
-        const by = rect.top + rect.height * 0.5;
-        const dist = Math.hypot(e.clientX - bx, e.clientY - by);
-        if (dist < 62) dodgeButton();
-      }
-    }, { passive: true });
-
-    window.addEventListener("pointerdown", (e) => {
-      if (!running) return;
-      clearMistNear(e.clientX, e.clientY);
-      spawnTrail(e.clientX, e.clientY, 12);
-    }, { passive: true });
-
-    function drawHeart(x, y, size, color, alpha) {
+    function drawMiniHeart(x, y, size, color, alpha, rot = 0) {
       ctx.save();
-      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-      ctx.fillStyle = color;
       ctx.translate(x, y);
-      const s = size * 0.06;
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.moveTo(0, 4 * s);
-      ctx.bezierCurveTo(-9 * s, -4 * s, -15 * s, 5 * s, 0, 15 * s);
-      ctx.bezierCurveTo(15 * s, 5 * s, 9 * s, -4 * s, 0, 4 * s);
-      ctx.closePath();
+      const s = size * 0.55;
+      ctx.moveTo(0, s * 0.6);
+      ctx.bezierCurveTo(-s * 1.4, -s * 0.5, -s * 0.7, -s * 1.6, 0, -s * 0.7);
+      ctx.bezierCurveTo(s * 0.7, -s * 1.6, s * 1.4, -s * 0.5, 0, s * 0.6);
       ctx.fill();
       ctx.restore();
     }
 
-    function drawRoundedPhoto(image, x, y, w, h, radius) {
-      const r = Math.min(radius, w / 2, h / 2);
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-      ctx.clip();
-      ctx.drawImage(image, x, y, w, h);
-      ctx.restore();
-    }
+    let stars = [];
+    let heartParticles = [];
+    let petals = [];
+    let embers = [];
+    const PARTICLE_COUNT = 780;
 
-    function drawFrame(now) {
-      requestAnimationFrame(drawFrame);
-      if (!running) return;
+    function initParticles() {
+      const baseScale = Math.min(width, height) / 38;
 
-      const t = (now - startTime) / 1000;
-      const cx = W * 0.5;
-      const cy = H * 0.5;
+      stars = Array.from({ length: 140 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.7 + 0.3,
+        a: Math.random() * Math.PI * 2,
+        s: Math.random() * 0.02 + 0.008
+      }));
 
-      const bgGrad = ctx.createRadialGradient(cx, cy, 18, cx, cy, Math.max(W, H) * 0.68);
-      bgGrad.addColorStop(0, CONFIG.bgCenterColor);
-      bgGrad.addColorStop(1, CONFIG.bgEdgeColor);
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, W, H);
-
-      for (let i = 0; i < floatingHearts.length; i++) {
-        const hrt = floatingHearts[i];
-        hrt.y -= hrt.vy;
-        hrt.x += Math.sin(t * hrt.swaySpeed + hrt.sway) * 0.45;
-        if (hrt.y < -25) {
-          hrt.y = H + 25;
-          hrt.x = Math.random() * W;
-        }
-        const col = hrt.warm ? "rgba(251, 191, 36, 0.9)" : "rgba(251, 113, 133, 0.85)";
-        drawHeart(hrt.x, hrt.y, hrt.size, col, hrt.alpha);
+      heartParticles = [];
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const t = Math.random() * Math.PI * 2;
+        const isBorder = i < PARTICLE_COUNT * 0.45;
+        const fillFactor = isBorder ? (0.94 + Math.random() * 0.08) : Math.pow(Math.random(), 0.35);
+        const target = heartPoint(t, baseScale * fillFactor);
+        heartParticles.push({
+          t,
+          fillFactor,
+          x: (Math.random() - 0.5) * width * 1.5,
+          y: (Math.random() - 0.5) * height * 1.5,
+          tx: target.x,
+          ty: target.y,
+          vx: 0,
+          vy: 0,
+          size: isBorder ? (Math.random() * 2.5 + 1.4) : (Math.random() * 2.0 + 0.9),
+          hue: Math.random() > 0.18 ? (332 + Math.random() * 22) : (32 + Math.random() * 14),
+          light: 60 + Math.random() * 25,
+          phase: Math.random() * Math.PI * 2
+        });
       }
 
-      if (img.complete && img.naturalWidth) {
-        const progress = Math.min(1, t / Math.max(0.2, CONFIG.revealDuration));
-        const ease = 1 - Math.pow(1 - progress, 3);
+      petals = Array.from({ length: 28 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 7 + 5,
+        vy: Math.random() * 0.9 + 0.45,
+        vx: (Math.random() - 0.5) * 0.6,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.03,
+        sway: Math.random() * Math.PI * 2,
+        alpha: Math.random() * 0.35 + 0.18
+      }));
 
-        const isPortrait = H > W;
-        const maxW = W * (isPortrait ? 0.84 : 0.44);
-        const maxH = H * (isPortrait ? 0.58 : 0.66);
-        const ratio = img.naturalWidth / img.naturalHeight;
+      embers = Array.from({ length: 34 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 5 + 3,
+        vy: -(Math.random() * 0.8 + 0.35),
+        sway: Math.random() * Math.PI * 2,
+        alpha: Math.random() * 0.4 + 0.15,
+        gold: Math.random() > 0.5
+      }));
+    }
+    initParticles();
 
-        let drawW = maxW;
-        let drawH = drawW / ratio;
-        if (drawH > maxH) {
-          drawH = maxH;
-          drawW = drawH * ratio;
+    // Auto-loop song + instant fallback on first touch
+    const bgMusic = document.getElementById('bgMusic');
+    bgMusic.loop = true;
+
+    async function tryPlaySong() {
+      try {
+        if (bgMusic.paused) {
+          await bgMusic.play();
         }
+      } catch (e) {}
+    }
+    tryPlaySong();
+    window.addEventListener('pointerdown', tryPlaySong, { once: false });
 
-        const floatY = progress >= 1 ? Math.sin(t * 1.8) * 4 : 0;
-        const scale = 0.9 + 0.1 * ease;
-        const w = drawW * scale;
-        const h = drawH * scale;
-        const x = cx - w * 0.5;
-        const y = cy - h * 0.5 - (isPortrait ? 8 : 0) + floatY;
-        photoBox = { x, y, w, h };
+    const sparkles = [];
+    function spawnSparkles(cx, cy, count = 28, includeHearts = true) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.35;
+        const speed = Math.random() * 5.2 + 1.5;
+        sparkles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.1,
+          life: 1,
+          decay: Math.random() * 0.018 + 0.012,
+          size: Math.random() * 5 + 2.5,
+          hue: Math.random() > 0.25 ? (330 + Math.random() * 28) : 38,
+          isHeart: includeHearts && i % 3 === 0,
+          rot: Math.random() * Math.PI
+        });
+      }
+    }
 
-        ctx.save();
-        ctx.globalAlpha = ease;
-        ctx.shadowColor = "rgba(245, 158, 11, 0.34)";
-        ctx.shadowBlur = 34;
-        drawRoundedPhoto(img, x, y, w, h, CONFIG.photoRadius);
-        ctx.restore();
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button') || e.target.closest('.letter-card')) return;
+      spawnSparkles(e.clientX, e.clientY, 26, true);
+    });
 
-        // Playful golden shimmer spots that clear as she touches/drags
-        for (let i = 0; i < mistSpots.length; i++) {
-          const ms = mistSpots[i];
-          if (ms.cleared) continue;
-          const sx = x + ms.rx * w;
-          const sy = y + ms.ry * h;
-          const g = ctx.createRadialGradient(sx, sy, 2, sx, sy, ms.rad);
-          g.addColorStop(0, "rgba(253, 224, 71, 0.34)");
-          g.addColorStop(1, "rgba(253, 224, 71, 0)");
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(sx, sy, ms.rad, 0, Math.PI * 2);
-          ctx.fill();
-        }
+    document.getElementById('burstBtn').addEventListener('click', () => {
+      tryPlaySong();
+      spawnSparkles(width / 2, height / 2, 75, true);
+      heartParticles.forEach(p => {
+        p.vx += (Math.random() - 0.5) * 24;
+        p.vy += (Math.random() - 0.5) * 24;
+      });
+    });
 
-        ctx.save();
-        ctx.globalAlpha = ease * 0.62;
-        ctx.strokeStyle = "rgba(253, 224, 71, 0.65)";
-        ctx.lineWidth = 1.5;
-        const r = Math.min(CONFIG.photoRadius, w / 2, h / 2);
+    const noteModal = document.getElementById('noteModal');
+    const letterBody = document.getElementById('letterBody');
+    document.getElementById('openNoteBtn').addEventListener('click', () => {
+      tryPlaySong();
+      noteModal.classList.add('open');
+      spawnSparkles(width / 2, height * 0.6, 36, true);
+    });
+
+    document.getElementById('sendKissBtn').addEventListener('click', () => {
+      tryPlaySong();
+      spawnSparkles(width / 2, height * 0.45, 90, true);
+      letterBody.innerHTML = "Kiss received... 🔥 ab milte hi iska hisaab poora karunga. Have the hottest morning, jaan! 💋❤️";
+    });
+
+    document.getElementById('closeNoteBtn').addEventListener('click', () => {
+      noteModal.classList.remove('open');
+    });
+    noteModal.addEventListener('click', (e) => {
+      if (e.target === noteModal) noteModal.classList.remove('open');
+    });
+
+    let time = 0;
+    function animate() {
+      time += 0.016;
+
+      ctx.fillStyle = 'rgba(7, 1, 5, 0.22)';
+      ctx.fillRect(0, 0, width, height);
+
+      // Stars
+      for (const s of stars) {
+        s.a += s.s;
+        const alpha = 0.22 + 0.55 * Math.abs(Math.sin(s.a));
+        ctx.fillStyle = `rgba(255, 218, 232, ${alpha})`;
         ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
-        ctx.stroke();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Falling rose petals
+      for (const pt of petals) {
+        pt.y += pt.vy;
+        pt.x += pt.vx + Math.sin(time + pt.sway) * 0.45;
+        pt.rot += pt.vrot;
+        if (pt.y > height + 20) {
+          pt.y = -20;
+          pt.x = Math.random() * width;
+        }
+        ctx.save();
+        ctx.translate(pt.x, pt.y);
+        ctx.rotate(pt.rot);
+        ctx.globalAlpha = pt.alpha;
+        ctx.fillStyle = '#ff2a6d';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, pt.size, pt.size * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
       }
 
-      for (let i = trailParticles.length - 1; i >= 0; i--) {
-        const pt = trailParticles[i];
-        pt.x += pt.vx;
-        pt.y += pt.vy;
-        pt.vy += 0.05;
-        pt.alpha -= pt.decay;
-        if (pt.alpha <= 0) {
-          trailParticles.splice(i, 1);
+      // Rising mini heart embers
+      for (const em of embers) {
+        em.y += em.vy;
+        em.x += Math.sin(time * 1.4 + em.sway) * 0.4;
+        if (em.y < -20) {
+          em.y = height + 20;
+          em.x = Math.random() * width;
+        }
+        drawMiniHeart(
+          em.x,
+          em.y,
+          em.size,
+          em.gold ? '#ffd49e' : '#ff4785',
+          em.alpha,
+          Math.sin(time + em.sway) * 0.3
+        );
+      }
+
+      // Heartbeat + orbiting energy rings
+      const beat = 1 + 0.08 * Math.pow(Math.sin(time * 2.7), 4);
+      const baseScale = (Math.min(width, height) / 38) * beat;
+      const cx = width / 2;
+      const cy = height / 2 + 10;
+
+      // Multi-layered ambient glow
+      const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, baseScale * 20);
+      grad.addColorStop(0, 'rgba(255, 36, 98, 0.28)');
+      grad.addColorStop(0.45, 'rgba(200, 14, 70, 0.11)');
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseScale * 20, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tilted glowing energy orbit rings
+      for (let r = 0; r < 2; r++) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(r === 0 ? -0.32 : 0.32);
+        ctx.strokeStyle = r === 0 ? 'rgba(255, 110, 160, 0.16)' : 'rgba(255, 212, 158, 0.14)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, baseScale * 17.5, baseScale * 6.2, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Orbiting light orb on ring
+        const orbAngle = time * (r === 0 ? 1.5 : -1.2);
+        const ox = Math.cos(orbAngle) * baseScale * 17.5;
+        const oy = Math.sin(orbAngle) * baseScale * 6.2;
+        ctx.fillStyle = r === 0 ? '#ff7ba8' : '#ffd49e';
+        ctx.beginPath();
+        ctx.arc(ox, oy, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Heart particle cloud
+      for (const p of heartParticles) {
+        const target = heartPoint(p.t + Math.sin(time * 0.7 + p.phase) * 0.035, baseScale * p.fillFactor);
+        const dx = target.x - p.x;
+        const dy = target.y - p.y;
+
+        p.vx = p.vx * 0.85 + dx * 0.06;
+        p.vy = p.vy * 0.85 + dy * 0.06;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        const twinkle = 0.65 + 0.35 * Math.sin(time * 4.2 + p.phase);
+        ctx.fillStyle = `hsla(${p.hue}, 100%, ${p.light}%, ${twinkle})`;
+        ctx.beginPath();
+        ctx.arc(cx + p.x, cy + p.y, p.size * (0.9 + 0.22 * beat), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Interactive sparkles & mini hearts
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const sp = sparkles[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vy += 0.05;
+        sp.life -= sp.decay;
+
+        if (sp.life <= 0) {
+          sparkles.splice(i, 1);
+          continue;
+        }
+
+        if (sp.isHeart) {
+          drawMiniHeart(sp.x, sp.y, sp.size * 1.4, `hsl(${sp.hue}, 100%, 70%)`, sp.life, sp.rot);
         } else {
-          ctx.fillStyle = `rgba(253, 224, 71, ${pt.alpha.toFixed(3)})`;
+          ctx.fillStyle = `hsla(${sp.hue}, 100%, 74%, ${sp.life})`;
           ctx.beginPath();
-          ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          ctx.arc(sp.x, sp.y, sp.size * sp.life * 0.6, 0, Math.PI * 2);
           ctx.fill();
         }
       }
+
+      requestAnimationFrame(animate);
     }
-    requestAnimationFrame(drawFrame);
 
-    document.getElementById("play-btn").addEventListener("click", () => {
-      initMistAndHearts();
-      dodgeCount = 0;
-      isUnlocked = false;
-      trickyBtn.classList.remove("unlocked");
-      trickyBtn.textContent = "💌 Unlock Secret Note";
-      trickyBtn.style.left = "50%";
-      trickyBtn.style.top = "auto";
-      trickyBtn.style.bottom = "max(76px, calc(env(safe-area-inset-bottom) + 54px))";
-      trickyBtn.style.transform = "translateX(-50%)";
-      teaseText.textContent = CONFIG.initialTease;
-      updateAttemptUI();
-
-      startGate.style.display = "none";
-      controls.style.display = "flex";
-      startTime = performance.now();
-      running = true;
-      spawnTrail(W * 0.5, H * 0.5, 45);
-      song.currentTime = 0;
-      song.play().catch(() => {});
-    });
-
-    document.getElementById("close-letter-btn").addEventListener("click", () => {
-      letterModal.classList.remove("open");
-    });
-
-    document.getElementById("replay-btn").addEventListener("click", () => {
-      letterModal.classList.remove("open");
-      initMistAndHearts();
-      dodgeCount = 0;
-      isUnlocked = false;
-      trickyBtn.classList.remove("unlocked");
-      trickyBtn.textContent = "💌 Unlock Secret Note";
-      trickyBtn.style.left = "50%";
-      trickyBtn.style.top = "auto";
-      trickyBtn.style.bottom = "max(76px, calc(env(safe-area-inset-bottom) + 54px))";
-      trickyBtn.style.transform = "translateX(-50%)";
-      teaseText.textContent = CONFIG.initialTease;
-      updateAttemptUI();
-      startTime = performance.now();
-      song.currentTime = 0;
-      song.play().catch(() => {});
-    });
-
-    document.getElementById("audio-btn").addEventListener("click", (e) => {
-      song.muted = !song.muted;
-      e.target.textContent = song.muted ? "🔇 Muted" : "🔊 Sound";
-    });
+    animate();
   </script>
 </body>
 </html>
